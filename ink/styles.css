@@ -76,6 +76,7 @@ body {
   color: var(--ink-secondary);
   background-color: var(--bg-white);
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -240,11 +241,13 @@ button {
 
 /* ---------- Frosted-Glass Apple Header ---------- */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 900;
   height: 56px;
-  background-color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(255, 255, 255, 0.82);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--hairline);
@@ -472,12 +475,16 @@ button {
   flex-direction: column;
   overflow-y: auto;
   transform: translateX(100%);
-  transition: transform var(--t-med);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform var(--t-med), visibility var(--t-med);
   box-shadow: -20px 0 60px rgba(0, 0, 0, 0.18);
 }
 
 .drawer.open {
   transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .drawer-head {
@@ -526,7 +533,7 @@ button {
   background:
     radial-gradient(ellipse 80% 55% at 50% 0%, #1C2029 0%, #0D0E12 52%, #09090B 100%);
   color: var(--ink-on-dark);
-  padding: 76px 0 88px;
+  padding: 132px 0 88px;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -607,6 +614,7 @@ button {
   background: rgba(18, 18, 22, 0.88);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 12.5px;
+  text-align: left;
   color: rgba(245, 245, 247, 0.78);
 }
 
@@ -871,7 +879,7 @@ button {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1;
   justify-content: space-between;
 }
 
@@ -1256,12 +1264,16 @@ button {
 
 .court-stage-media {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9.2;
+  flex-shrink: 0;
   overflow: hidden;
   background-color: #1A1A1F;
 }
 
 .court-stage-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1270,14 +1282,13 @@ button {
 }
 
 .court-stage-media.contain-mode {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  background-color: #201D18;
+  background-color: #171512;
 }
 
 .court-stage-media.contain-mode img {
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
   object-fit: contain;
 }
 
@@ -1354,13 +1365,17 @@ button {
 }
 
 .honour-media {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
+  flex-shrink: 0;
   overflow: hidden;
   background-color: #1D1D21;
 }
 
 .honour-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1373,24 +1388,17 @@ button {
 }
 
 .honour-media.contain-dark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  background-color: #1C1A16;
+  background-color: #141311;
 }
 
 .honour-media.contain-light {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  background-color: #F4F2EE;
+  background: linear-gradient(180deg, #D8D9DA 0%, #C8C9CB 100%);
 }
 
 .honour-media.contain-dark img,
 .honour-media.contain-light img {
   object-fit: contain;
+  object-position: center;
 }
 
 .honour-meta {
@@ -1427,7 +1435,7 @@ button {
 /* ---------- 8. Apple Newsroom-Style Press & Updates ---------- */
 .news-feature {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 0.95fr 1.15fr;
   background-color: var(--bg-white);
   border-radius: var(--r-xl);
   overflow: hidden;
@@ -1447,15 +1455,18 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  min-height: 300px;
+  padding: 28px;
+  min-height: 320px;
 }
 
 .news-feature-media img {
-  max-height: 310px;
+  max-height: 360px;
+  max-width: 100%;
   width: auto;
+  height: auto;
   object-fit: contain;
   border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
 }
 
 .news-feature-body {
@@ -1517,19 +1528,22 @@ button {
 }
 
 .news-card-media {
+  position: relative;
+  width: 100%;
   aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  overflow: hidden;
   background-color: #F2F0EC;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   border-bottom: 1px solid var(--hairline);
 }
 
 .news-card-media img {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
   object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.08));
 }
 
 .news-card-body {
@@ -1763,6 +1777,12 @@ button {
   gap: 10px;
   line-height: 1.55;
   color: var(--ink-secondary);
+  min-width: 0;
+}
+
+.footer-contact a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .footer-contact strong {
@@ -1807,21 +1827,22 @@ button {
 
 .modal-sheet {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 680px;
   max-height: calc(100dvh - 40px);
-  overflow-y: auto;
+  overflow: hidden;
   margin: auto;
   background-color: #FFFFFF;
   border-radius: var(--r-xl);
   border: 1px solid rgba(255, 255, 255, 0.4);
   box-shadow: var(--shadow-sheet);
-  padding: 32px 34px;
+  padding: 0;
 }
 
 .modal-sheet--disclaimer {
   max-width: 780px;
-  padding: 28px 36px 26px;
 }
 
 .modal-sheet--archive {
@@ -1829,10 +1850,52 @@ button {
   background-color: var(--bg-alabaster);
 }
 
+.modal-sheet-head {
+  position: relative;
+  flex-shrink: 0;
+  padding: 28px 64px 12px 34px;
+}
+
+.modal-sheet-head--archive {
+  padding: 24px 64px 16px 32px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.archive-modal-title {
+  font-size: 2rem;
+}
+
+.archive-tabs {
+  margin-top: 16px;
+}
+
+.modal-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(29, 29, 31, 0.24) transparent;
+}
+
+.modal-scroll--disclaimer {
+  margin: 12px 0;
+  padding: 16px 36px 14px;
+}
+
+.modal-scroll--info {
+  padding: 4px 34px 30px;
+}
+
+.modal-scroll--archive {
+  padding: 20px 32px 28px;
+}
+
 .modal-close {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -1841,11 +1904,34 @@ button {
   color: var(--ink-primary);
   font-size: 19px;
   line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: background-color var(--t-fast);
 }
 
 .modal-close:hover {
   background-color: var(--bg-alabaster-2);
+}
+
+.modal-sheet--archive .modal-close {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.modal-sheet--archive .modal-close:hover {
+  background-color: #FFFFFF;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .disclaimer-head {
@@ -1972,7 +2058,6 @@ button {
   font-weight: 500;
   line-height: 1.18;
   color: var(--ink-primary);
-  padding-right: 36px;
 }
 
 .info-img {
@@ -2025,13 +2110,15 @@ button {
 
 /* Archive Grid */
 .archive-grid {
-  margin-top: 24px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 
 .archive-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background-color: #FFFFFF;
   border-radius: var(--r-md);
   overflow: hidden;
@@ -2047,12 +2134,17 @@ button {
 }
 
 .archive-media {
+  position: relative;
+  width: 100%;
   aspect-ratio: 4 / 3;
+  flex-shrink: 0;
   overflow: hidden;
   background-color: #ECECF0;
 }
 
 .archive-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2060,19 +2152,20 @@ button {
 }
 
 .archive-media.contain-mode {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  background-color: #F4F2EE;
+  background-color: #F2F0EC;
 }
 
 .archive-media.contain-mode img {
+  inset: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
   object-fit: contain;
+  object-position: center;
 }
 
 .archive-meta {
   padding: 12px 14px 14px;
+  flex: 1;
 }
 
 .archive-cat {
@@ -2170,6 +2263,9 @@ button {
     grid-template-columns: repeat(2, 1fr);
   }
   .practice-card--wide {
+    grid-column: auto;
+  }
+  .practice-card--wide:first-child {
     grid-column: span 2;
   }
   .pillars-grid {
@@ -2196,7 +2292,26 @@ button {
     padding: 72px 0;
   }
   .hero {
-    padding: 52px 0 60px;
+    padding: 108px 0 60px;
+  }
+  .hero-showcase-bar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 14px 18px;
+  }
+  .segmented {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    border-radius: var(--r-md);
+    padding: 6px;
+    gap: 4px;
+  }
+  .seg-btn {
+    padding: 7px 13px;
+    font-size: 12.5px;
   }
   .section-head {
     flex-direction: column;
@@ -2214,15 +2329,48 @@ button {
   .news-feature-body {
     padding: 28px 24px;
   }
-  .modal-sheet,
-  .modal-sheet--disclaimer {
-    padding: 24px 20px;
+  .modal-sheet-head {
+    padding: 22px 56px 10px 20px;
+  }
+  .modal-sheet-head--archive {
+    padding: 20px 56px 14px 20px;
+  }
+  .archive-modal-title {
+    font-size: 1.55rem;
+  }
+  .archive-tabs {
+    margin-top: 12px;
+  }
+  .modal-scroll--disclaimer {
+    margin: 10px 0;
+    padding: 14px 20px 12px;
+  }
+  .modal-scroll--info {
+    padding: 4px 20px 22px;
+  }
+  .modal-scroll--archive {
+    padding: 16px 20px 22px;
+  }
+  .modal-close {
+    top: 14px;
+    right: 14px;
   }
 }
 
 @media (max-width: 560px) {
   .container {
     padding: 0 18px;
+  }
+  .modal-backdrop {
+    padding: 12px;
+  }
+  .modal-sheet {
+    max-height: calc(100dvh - 24px);
+    border-radius: var(--r-lg);
+  }
+  .lightbox-close {
+    top: 14px;
+    right: 14px;
   }
   .bento-grid,
   .honours-grid,
@@ -2232,7 +2380,8 @@ button {
   .footer-grid {
     grid-template-columns: 1fr;
   }
-  .practice-card--wide {
+  .practice-card--wide,
+  .practice-card--wide:first-child {
     grid-column: auto;
   }
   .hero-ctas .btn {
