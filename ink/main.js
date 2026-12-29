@@ -1,98 +1,101 @@
 /* ==========================================================================
-   Sulochana Gothwal Law Chambers LLP — Hallmark "Ink" Variation Interactions
-   Live catalogue filtering, state tags, modals, archive, accordion, BCI gate
+   Sulochana Gothwal Law Chambers LLP — Apple-Refined Variation 2 JS
+   Scroll-aware frosted header, segmented bento filter, interactive courts
+   switcher, executive profile sheets, archive & lightbox, BCI Rule 36 gate
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const BCI_KEY = 'sglc_ink_bci_accepted_v1';
+  const BCI_KEY = 'sglc_editorial_bci_accepted_v2';
 
-  /* ---------- Practice Index Catalogue (strictly from client PDFs) ---------- */
+  /* ---------- 15 Practice Areas (strictly from client PDFs) ---------- */
   const PRACTICES = [
     {
-      id: 'slp', cat: 'appellate', name: 'Supreme Court & SLPs', forum: 'SCI', state: 'Active', active: true,
-      scope: 'Special Leave Petitions, civil & criminal appeals, and transfer petitions before the Supreme Court of India.',
+      cat: 'appellate', hero: true, wide: true, deskBg: '../assets/images/apple-legal-desk.jpg',
+      forum: 'Supreme Court · SCI', name: 'Supreme Court & SLPs',
+      desc: 'Special Leave Petitions, civil & criminal appeals, and transfer petitions before the Hon’ble Supreme Court of India, New Delhi.',
       points: [
         'Special Leave Petitions (SLPs) from High Courts across India',
         'Civil and criminal appellate representation in New Delhi',
-        'Transfer petitions and matters of national legal importance',
-        'Briefing led by SCBA member Adv. Vikas Gothwal and Adv. Akash Gothwal'
+        'Transfer petitions & matters of national legal importance',
+        'Coordinated drafting led by SCBA member Adv. Vikas Gothwal & Adv. Akash Gothwal'
       ]
     },
     {
-      id: 'constitutional', cat: 'appellate', name: 'Constitutional & Writ Petitions', forum: 'SCI / HC', state: 'Active', active: true,
-      scope: 'Article 32, 226 & 227 writs addressing statutory action, public interest, and fundamental rights.',
+      cat: 'banking', hero: true,
+      forum: 'DRT · DRAT', name: 'Banking Law, DRT & DRAT',
+      desc: 'Debt recovery applications, institutional banking disputes, and appellate representation nationwide.',
+      points: [
+        'Original applications and appeals before DRT and DRAT',
+        'Banking and financial dispute advisory for institutions',
+        'Secured asset enforcement and regulatory proceedings',
+        'Recognized by Axis Bank state leadership in Rajasthan'
+      ]
+    },
+    {
+      cat: 'appellate', forum: 'SCI · HC', name: 'Constitutional & Writ Petitions',
+      desc: 'Article 32, 226 & 227 writs addressing statutory action, public interest, and fundamental rights.',
       points: [
         'Article 32 Writ Petitions before the Supreme Court of India',
-        'Article 226 & 227 Writ Petitions before High Courts',
-        'Public interest litigation and administrative law challenges',
+        'Article 226 & 227 Writ Petitions before state High Courts',
+        'Public interest litigation & administrative law challenges',
         'Fundamental rights and constitutional interpretation'
       ]
     },
     {
-      id: 'banking-drt', cat: 'banking', name: 'Banking Law, DRT & DRAT', forum: 'DRT / DRAT', state: 'Active', active: true,
-      scope: 'Representation in debt recovery applications, banking disputes, and appellate proceedings nationwide.',
+      cat: 'banking', forum: 'DRT · HC', name: 'SARFAESI Act & Recovery',
+      desc: 'Section 13(2), 13(4) and Section 17 proceedings, auction challenges, and secured credit remedies.',
       points: [
-        'Original applications and appeals before DRT and DRAT',
-        'Advisory and litigation for banks and financial institutions',
-        'Secured asset enforcement and regulatory proceedings',
-        'Recognized by Axis Bank state-level leadership in Rajasthan'
-      ]
-    },
-    {
-      id: 'sarfaesi', cat: 'banking', name: 'SARFAESI Act & Recovery', forum: 'DRT / HC', state: 'Active', active: true,
-      scope: 'Section 13(2), 13(4) and Section 17 proceedings, auction challenges, and borrower/creditor remedies.',
-      points: [
-        'SARFAESI notice responses and Section 17 applications',
+        'SARFAESI notice responses and Section 17 filings',
         'Secured asset possession and auction proceedings',
-        'Writ challenges involving secured credit enforcement',
-        'Coordination with institutional officers and local counsel'
+        'Writ challenges involving financial recovery actions',
+        'Coordination with bank officers and regional counsel'
       ]
     },
     {
-      id: 'criminal', cat: 'criminal', name: 'Criminal Defense & Bail', forum: 'SCI / HC / TR', state: 'Active', active: true,
-      scope: 'Serious criminal trials, regular & anticipatory bail, appeals, and matters under BNS, BNSS & BSA.',
+      cat: 'criminal', forum: 'BNS · BNSS · BSA', name: 'Criminal Defense & Bail',
+      desc: 'Trial-to-appellate representation in serious criminal litigation, regular & anticipatory bail matters.',
       points: [
-        'Regular and anticipatory bail petitions across forums',
-        'Criminal appeals, revisions, and high-stakes trials',
-        'Representation informed by BNS, BNSS, and BSA statutes',
+        'Regular and anticipatory bail petitions across courts',
+        'Criminal appeals, revisions, and serious trial defence',
+        'Representation under BNS, BNSS, and BSA statutes',
         'Grounded in Adv. Vikas Gothwal’s book "Police Investigation"'
       ]
     },
     {
-      id: 'quashing', cat: 'criminal', name: 'Quashing & Preventive Laws', forum: 'HC / SCI', state: 'Active', active: true,
-      scope: 'FIR quashing petitions, preventive detention safeguards, and trial-to-appellate defence strategy.',
+      cat: 'criminal', forum: 'HC · SCI', name: 'Quashing & Preventive Laws',
+      desc: 'FIR quashing petitions, preventive detention safeguards, and coordinated appellate defence strategy.',
       points: [
-        'FIR and criminal proceeding quashing petitions',
+        'FIR and criminal proceedings quashing petitions',
         'Preventive law and statutory liberty safeguards',
-        'Procedural review and coordinated appellate strategy',
-        'Cross-state High Court representation through associate network'
+        'Procedural scrutiny and trial-to-appellate strategy',
+        'Pan-India High Court support via associate counsel'
       ]
     },
     {
-      id: 'civil-property', cat: 'criminal', name: 'Civil & Property Litigation', forum: 'HC / CIVIL', state: 'Active', active: true,
-      scope: 'Land title suits, partition, injunctions, recovery, and appellate civil disputes across states.',
+      cat: 'criminal', forum: 'HC · Civil', name: 'Civil & Property Litigation',
+      desc: 'Land title suits, partition, injunctions, specific performance, and civil appeals across states.',
       points: [
-        'Title, partition, possession, and injunction suits',
+        'Title, partition, possession, and injunction disputes',
         'Civil appeals and revision petitions before High Courts',
-        'Specific performance and documentary scrutiny',
-        'Coordinated trial and appellate litigation strategy'
+        'Specific performance and documentary verification',
+        'Long-horizon litigation planning'
       ]
     },
     {
-      id: 'corporate-nclt', cat: 'banking', name: 'Corporate, Commercial & NCLT', forum: 'NCLT / HC', state: 'Active', active: true,
-      scope: 'Corporate governance disputes, commercial litigation, and insolvency matters before the NCLT.',
+      cat: 'banking', forum: 'NCLT · HC', name: 'Corporate, Commercial & NCLT',
+      desc: 'Corporate governance disputes, commercial litigation, and proceedings before the NCLT.',
       points: [
-        'National Company Law Tribunal (NCLT) proceedings',
+        'National Company Law Tribunal (NCLT) advocacy',
         'Shareholder, director, and corporate dispute resolution',
-        'High-value commercial litigation coordination',
-        'Informed by practical finance and infrastructure leadership'
+        'High-value commercial litigation management',
+        'Informed by finance and infrastructure board leadership'
       ]
     },
     {
-      id: 'arbitration', cat: 'banking', name: 'Arbitration & Dispute Resolution', forum: 'ARB / HC', state: 'Active', active: true,
-      scope: 'Domestic arbitral proceedings, Section 9/11/34/37 petitions, and contractual dispute management.',
+      cat: 'banking', forum: 'Arbitration', name: 'Arbitration & Dispute Resolution',
+      desc: 'Domestic arbitral proceedings, Section 9/11/34/37 petitions, and commercial award disputes.',
       points: [
         'Representation before arbitral tribunals',
         'Interim relief and award enforcement/challenge petitions',
@@ -101,60 +104,60 @@
       ]
     },
     {
-      id: 'service-cat', cat: 'appellate', name: 'Service Matters & CAT', forum: 'CAT / HC', state: 'Advisory', active: false,
-      scope: 'Public employment, seniority, disciplinary, and pension disputes before CAT, High Courts & SCI.',
+      cat: 'appellate', forum: 'CAT · HC', name: 'Service Matters & CAT',
+      desc: 'Seniority, promotion, disciplinary, and pension disputes before CAT, High Courts & SCI.',
       points: [
         'Central Administrative Tribunal (CAT) applications',
-        'Writ challenges in promotion and disciplinary matters',
-        'Service rules advisory for personnel and institutions',
-        'Drafting and appellate briefing before higher courts'
+        'High Court writs in employment and service disputes',
+        'Service rules advisory for personnel and bodies',
+        'Drafting and appellate briefing across states'
       ]
     },
     {
-      id: 'dev-auth', cat: 'authorities', name: 'Development Authorities', forum: 'DDA / JDA', state: 'Active', active: true,
-      scope: 'Representation before DDA, JDA, HUDA, MHADA, BDA, land acquisition and town planning bodies.',
+      cat: 'authorities', forum: 'DDA · JDA · HUDA', name: 'Development Authorities',
+      desc: 'Pan-India representation before DDA, JDA, HUDA, MHADA, BDA & town planning regulators.',
       points: [
-        'Matters before DDA, JDA, HUDA, MHADA, and BDA',
+        'Proceedings before DDA, JDA, HUDA, MHADA, and BDA',
         'Land acquisition and town planning litigation',
-        'Allotment, lease, regularization, and notice proceedings',
-        'Writ challenges against urban authority orders'
+        'Allotment, lease, regularization, and notice responses',
+        'Writ challenges involving urban authority decisions'
       ]
     },
     {
-      id: 'rera', cat: 'authorities', name: 'Real Estate, RERA & Revenue', forum: 'RERA / REV', state: 'Active', active: true,
-      scope: 'RERA complaints and appeals, Revenue Board proceedings, and infrastructure project disputes.',
+      cat: 'authorities', forum: 'RERA · Revenue', name: 'Real Estate, RERA & Revenue',
+      desc: 'RERA complaints and appeals, Revenue Board proceedings, and infrastructure project disputes.',
       points: [
         'RERA regulatory filings, defences, and appeals',
         'Revenue Board and land record proceedings',
-        'Builder-buyer and real estate compliance advisory',
-        'Integrated title examination and civil support'
+        'Builder-buyer and development compliance matters',
+        'Title examination and regulatory advocacy'
       ]
     },
     {
-      id: 'defence-aft', cat: 'authorities', name: 'Defence Law & AFT', forum: 'AFT / DEF', state: 'Active', active: true,
-      scope: 'Armed Forces Tribunal matters, defence legal support, and BNS/BNSS/BSA training lectures.',
+      cat: 'authorities', hero: true, wide: true, forum: 'AFT · Defence', name: 'Defence Law & AFT',
+      desc: 'Armed Forces Tribunal matters, defence legal support, and BNS/BNSS/BSA training lectures for Indian Army, CRPF & BRO personnel.',
       points: [
         'Armed Forces Tribunal (AFT) and service proceedings',
-        'Lectures for Indian Army (322 Inf Bde) & CRPF RTC Jodhpur',
-        'Recognised by BRO / GREF Centre Pune & Signal Regiment',
+        'Training lectures for Indian Army & CRPF RTC Jodhpur',
+        'Honoured by 322 Inf Bde, BRO Pune & Signal Regiment',
         'Representation in defence-related legal matters'
       ]
     },
     {
-      id: 'nri', cat: 'authorities', name: 'NRI Property Management', forum: 'PAN-INDIA', state: 'Advisory', active: false,
-      scope: 'End-to-end documentation, title protection, and court representation for NRI property holdings.',
+      cat: 'authorities', forum: 'Pan-India', name: 'NRI Property Management',
+      desc: 'Title protection, documentation oversight, and court representation for NRI holdings in India.',
       points: [
         'Indian property protection and compliance oversight',
         'Partition, tenancy, and title clearance litigation',
         'Power of attorney and record verification',
-        'Single-point coordination across Indian states'
+        'Coordinated cross-state representation'
       ]
     },
     {
-      id: 'contracts', cat: 'banking', name: 'Contract Law & Advisory', forum: 'ADVISORY', state: 'Advisory', active: false,
-      scope: 'Drafting, review, legal opinions, and pre-litigation dispute management for commercial contracts.',
+      cat: 'banking', wide: true, forum: 'Advisory', name: 'Contract Law & Legal Advisory',
+      desc: 'Commercial agreement drafting, institutional opinions, pre-litigation dispute mitigation, and ongoing counsel for banking and corporate teams.',
       points: [
-        'Commercial agreement drafting and statutory review',
+        'Commercial contract drafting and statutory review',
         'Institutional legal opinions and risk assessment',
         'Legal notices and pre-litigation resolution',
         'Ongoing support for banking and corporate teams'
@@ -162,79 +165,132 @@
     }
   ];
 
-  /* ---------- Press & Official Records ---------- */
+  /* ---------- Interactive Jurisdictions Switcher Data ---------- */
+  const COURTS = [
+    {
+      code: 'SCI', seat: 'New Delhi · Apex Forum', name: 'Supreme Court of India',
+      kicker: 'Apex Constitutional & Appellate Court',
+      desc: 'Active representation led by Supreme Court Bar Association (SCBA) member Advocate Vikas Gothwal and Designated Partner Advocate Akash Gothwal in high-stakes national appeals.',
+      img: '../assets/images/apple-hero-court.jpg',
+      chips: ['Special Leave Petitions (SLPs)', 'Article 32 Writs', 'Transfer Petitions', 'Civil & Criminal Appeals']
+    },
+    {
+      code: 'RHC', seat: 'Jaipur & Jodhpur Benches', name: 'Rajasthan High Court',
+      kicker: 'Principal State High Court',
+      desc: 'Primary seat anchored by our Jaipur head office at Sulochana Tower, handling writs, criminal defence, banking, corporate, civil, and service matters across both benches.',
+      img: '../assets/images/chamber-interior.jpg',
+      chips: ['Jaipur Bench', 'Jodhpur Principal Seat', 'Constitutional Writs', 'Bail & Quashing']
+    },
+    {
+      code: 'MHC', seat: 'Shillong · North-East India', name: 'High Court of Meghalaya',
+      kicker: 'North-Eastern Appellate Presence',
+      desc: 'Direct regional presence illustrating the chamber’s Pan-India reach from western and northern states into North-East India.',
+      img: '../assets/images/meghalaya-high-court.jpg',
+      chips: ['Shillong Seat', 'Appellate Litigation', 'Regional Coordination', 'Writ Petitions']
+    },
+    {
+      code: 'HC-IN', seat: 'Delhi, Bombay & Allahabad', name: 'Pan-India High Courts',
+      kicker: 'Coordinated Nationwide Counsel',
+      desc: 'Structured appellate and commercial representation spanning Delhi, Bombay, Allahabad, and additional state High Courts through our associate counsel network.',
+      img: '../assets/images/apple-legal-desk.jpg',
+      chips: ['Delhi High Court', 'Bombay High Court', 'Allahabad High Court', 'Associate Counsel Network']
+    },
+    {
+      code: 'DRT', seat: 'All-India Banking Tribunals', name: 'DRT & DRAT',
+      kicker: 'Banking & Financial Recovery',
+      desc: 'Focused proceedings under banking laws, debt recovery applications, and SARFAESI Act enforcement representing institutional and individual interests.',
+      img: '../assets/images/axis-bank-news-2.jpg', contain: true,
+      chips: ['DRT Applications', 'DRAT Appeals', 'SARFAESI Act', 'Axis Bank Recognition']
+    },
+    {
+      code: 'TRIB', seat: 'NCLT, CAT & AFT', name: 'Statutory & Defence Tribunals',
+      kicker: 'Specialized Adjudication',
+      desc: 'Representation across corporate insolvency, public service matters, and Armed Forces Tribunal proceedings backed by deep institutional familiarity.',
+      img: '../assets/images/army-stage-honour.jpg',
+      chips: ['NCLT Corporate', 'CAT Service Matters', 'Armed Forces Tribunal', 'BNS/BNSS/BSA Briefings']
+    },
+    {
+      code: 'AUTH', seat: 'DDA, JDA, HUDA, MHADA, BDA', name: 'Development Authorities & RERA',
+      kicker: 'Urban Land & Regulatory Boards',
+      desc: 'End-to-end representation before urban development bodies, land acquisition authorities, town planning boards, Revenue Boards, and RERA.',
+      img: '../assets/images/chamber-plaque.jpg', contain: true,
+      chips: ['DDA / JDA / HUDA', 'MHADA / BDA', 'RERA Appeals', 'Revenue Board']
+    }
+  ];
+
+  /* ---------- Press & Certificates ---------- */
   const RECORDS = {
     'army-lecture': {
-      tag: '2026-07-14 · Dainik Bhaskar',
+      kicker: '14 July 2026 · Dainik Bhaskar (Sikar Bhaskar)',
       title: 'Address on New Criminal Laws at 322 Infantry Brigade HQ',
       img: '../assets/images/dainik-bhaskar-2026.jpg',
-      body: 'As reported in Dainik Bhaskar (Sikar Bhaskar) on 14 July 2026, Supreme Court Advocate Vikas Gothwal briefed officers and personnel of HQ 322 Infantry Brigade (Tanot Brigade), Jaipur, on India’s new criminal justice legislation.',
+      body: 'As reported by Dainik Bhaskar (Sikar Bhaskar) on 14 July 2026, Supreme Court Advocate Vikas Gothwal briefed officers and personnel of HQ 322 Infantry Brigade (Tanot Brigade), Jaipur, on India’s new criminal justice codes.',
       points: [
-        'Covered Bharatiya Nyaya Sanhita (BNS), BNSS, and BSA framework',
-        'Honoured with official Certificate of Appreciation and brigade memento',
-        'Traditional brigade cap felicitation by senior Army officers'
+        'Covered Bharatiya Nyaya Sanhita (BNS), BNSS, and BSA provisions',
+        'Honoured with Certificate of Appreciation (08 July 2026) and brigade memento',
+        'Included traditional brigade cap felicitation by senior officers'
       ]
     },
     'army-cert': {
-      tag: '2026-07-08 · Indian Army',
-      title: 'Certificate of Appreciation — HQ 322 Infantry Brigade',
+      kicker: '08 July 2026 · HQ 322 Infantry Brigade',
+      title: 'Certificate of Appreciation — Indian Army',
       img: '../assets/images/army-certificate.jpg',
-      body: 'Formal Certificate of Appreciation issued by HQ 322 Infantry Brigade (South Western Command) to Advocate Vikas Gothwal, Supreme Court of India, acknowledging dedicated legal support to the Armed Forces.',
+      body: 'Formal Certificate of Appreciation issued under South Western Command, Indian Army, to Advocate Vikas Gothwal, Supreme Court of India, acknowledging dedicated legal support to the Armed Forces.',
       points: [
-        'Issued under South Western Command, Indian Army',
+        'South Western Command — 322 Infantry Brigade (Tanot Brigade)',
         'Dated 08 July 2026',
         'Accompanied by special Tanot Brigade khukri memento'
       ]
     },
     'crpf-session': {
-      tag: '2025-11-03 · RTC CRPF Jodhpur',
+      kicker: '03 November 2025 · RTC CRPF Jodhpur',
       title: 'Legal Training Session for 1,316 CRPF Recruits',
       img: '../assets/images/crpf-news-clipping.jpg',
-      body: 'Press coverage documenting a structured training session at the Recruit Training Centre (RTC), Central Reserve Police Force, Jodhpur, benefiting 1,316 newly inducted recruits.',
+      body: 'Press coverage documenting a structured training session conducted at the Recruit Training Centre (RTC), Central Reserve Police Force, Jodhpur, benefiting 1,316 newly inducted recruits.',
       points: [
-        'Focused briefing on BNS, BNSS, BSA, and constitutional safeguards',
+        'Briefing on BNS, BNSS, BSA, and constitutional safeguards',
         'Commendation Certificate presented by Commandant Shri Sunil Kumar Savita',
         'Ceremonial shawl and golden memento presentation'
       ]
     },
     'axis-recognition': {
-      tag: 'Banking Law · Regional Press',
-      title: 'Axis Bank State-Level Banking Law Recognition',
+      kicker: 'Banking Law · Regional Press',
+      title: 'State-Level Recognition by Axis Bank Officials',
       img: '../assets/images/axis-bank-news-2.jpg',
-      body: 'Regional press reports (Sach Media and Dainik Aas-Paas) documenting the honour presented to Advocates Vikas Gothwal and Akash Gothwal by Axis Bank state-level officials in Rajasthan.',
+      body: 'Regional newspapers (Sach Media and Dainik Aas-Paas) covered the honour presented to Advocates Vikas Gothwal and Akash Gothwal by Axis Bank state-level officials in Rajasthan.',
       points: [
-        'Acknowledged contribution to banking and financial law',
+        'Acknowledged service in banking, financial, and DRT/SARFAESI law',
         'Presented jointly to both Designated Partners',
-        'Reflects DRT, DRAT, and SARFAESI litigation focus'
+        'Reflects institutional focus on financial and regulatory litigation'
       ]
     }
   };
 
-  /* ---------- Full Archive (23 images from parent assets/images) ---------- */
+  /* ---------- Full 23-Item Archive ---------- */
   const ARCHIVE = [
-    { src: '../assets/images/chamber-interior.jpg', cat: 'chambers', tag: 'Head office', title: 'Executive Chamber Interior', cap: 'Sulochana Tower, Mansarovar, Jaipur.' },
-    { src: '../assets/images/chamber-plaque.jpg', cat: 'chambers', tag: 'Verified', title: 'Official Chamber Plaque', cap: 'Sulochana Gothwal Law Chambers LLP (LLPIN: ACQ-9915).', contain: true },
-    { src: '../assets/images/meghalaya-high-court.jpg', cat: 'chambers', tag: 'Court', title: 'High Court of Meghalaya, Shillong', cap: 'Adv. Vikas Gothwal marking Pan-India High Court presence.' },
-    { src: '../assets/images/army-certificate.jpg', cat: 'defence', tag: 'Indian Army', title: 'Indian Army Certificate of Appreciation', cap: 'HQ 322 Infantry Brigade (South Western Command), 08 July 2026.', contain: true },
-    { src: '../assets/images/army-khukri-honour.jpg', cat: 'defence', tag: 'Indian Army', title: 'Tanot Brigade Khukri Memento', cap: 'Presented on behalf of Col. R. S. Shekhawat & 322 Infantry Brigade.', contain: true },
-    { src: '../assets/images/army-cap-honour.jpg', cat: 'defence', tag: 'Indian Army', title: 'Brigade Cap Honour', cap: 'Senior officers of 322 Infantry Brigade honouring Adv. Vikas Gothwal.' },
-    { src: '../assets/images/army-stage-honour.jpg', cat: 'defence', tag: 'Indian Army', title: '322 Infantry Brigade Stage Honour', cap: 'Memento presentation after briefing on new criminal codes.' },
-    { src: '../assets/images/crpf-certificate.jpg', cat: 'defence', tag: 'CRPF', title: 'CRPF Jodhpur Commendation Certificate', cap: 'Issued 03 November 2025 by Commandant Shri Sunil Kumar Savita.', contain: true },
-    { src: '../assets/images/bro-memento.jpg', cat: 'defence', tag: 'BRO Pune', title: 'BRO / GREF Centre Pune Memento', cap: 'Presented by Lt. Col. Kapil Dev for defence-related legal matters.', contain: true },
-    { src: '../assets/images/crpf-shawl-honour.jpg', cat: 'defence', tag: 'CRPF', title: 'RTC CRPF Jodhpur Shawl Honour', cap: 'Ceremonial shawl presented by senior CRPF officer.' },
-    { src: '../assets/images/crpf-stage-honour.jpg', cat: 'defence', tag: 'CRPF', title: 'RTC CRPF Jodhpur Stage Felicitation', cap: 'Golden memento presentation with senior CRPF officers.' },
-    { src: '../assets/images/signal-regiment-honour.jpg', cat: 'defence', tag: 'Army Signals', title: 'South Western Command Signal Regiment', cap: 'Memento presented by the Sapta Shakti Signals unit.' },
-    { src: '../assets/images/governor-book-meeting.jpg', cat: 'press', tag: 'Book', title: 'Presentation of "Police Investigation"', cap: 'Presenting self-authored legal book to then Hon’ble Governor of Rajasthan Shri Kalraj Mishra.' },
-    { src: '../assets/images/gajendra-singh-shekhawat.jpg', cat: 'press', tag: 'Courtesy', title: 'With Union Minister Shri Gajendra Singh Shekhawat', cap: 'Courtesy meeting in New Delhi / Rajasthan.' },
-    { src: '../assets/images/sudhanshu-trivedi.jpg', cat: 'press', tag: 'Courtesy', title: 'With Rajya Sabha MP Dr. Sudhanshu Trivedi', cap: 'Interaction on legal and national policy matters.' },
-    { src: '../assets/images/meghalaya-deputy-speaker.jpg', cat: 'press', tag: 'Courtesy', title: 'Meghalaya Deputy Speaker Meeting', cap: 'With Hon’ble Deputy Speaker Shri Limison D. Sangma.' },
-    { src: '../assets/images/meghalaya-mla-meeting.jpg', cat: 'press', tag: 'Courtesy', title: 'Meghalaya MLA Courtesy Visit', cap: 'With Hon’ble MLA Shri Nujorki Sungoh.' },
-    { src: '../assets/images/suvidanand-meeting.jpg', cat: 'press', tag: 'Courtesy', title: 'With Former MLA Shri Suvidanand Ji', cap: 'Cordial interaction with senior public representative.' },
-    { src: '../assets/images/axis-bank-news-1.jpg', cat: 'press', tag: 'Press', title: 'Axis Bank Honour — Sach Media', cap: 'Press report covering banking law recognition.', contain: true },
-    { src: '../assets/images/axis-bank-news-2.jpg', cat: 'press', tag: 'Press', title: 'Axis Bank Honour — Dainik Aas-Paas', cap: 'Coverage of banking & financial law contribution.', contain: true },
-    { src: '../assets/images/crpf-news-clipping.jpg', cat: 'press', tag: 'Press', title: 'CRPF Jodhpur Training Report', cap: 'Feature covering session for 1,316 CRPF recruits.', contain: true },
-    { src: '../assets/images/dainik-bhaskar-2026.jpg', cat: 'press', tag: 'Press', title: 'Dainik Bhaskar (14 July 2026)', cap: 'Sikar Bhaskar coverage of BNS/BNSS/BSA lecture.', contain: true },
-    { src: '../assets/images/kailashanand-giri-news.jpg', cat: 'press', tag: 'Press', title: 'Haridwar Visit — Dainik Bhaskar', cap: 'Press coverage of Adv. Akash Gothwal with Acharya Kailashanand Giri Ji.', contain: true }
+    { src: '../assets/images/chamber-interior.jpg', cat: 'chambers', label: 'Head Office', title: 'Executive Chamber Interior', cap: 'Sulochana Tower, Mansarovar, Jaipur.' },
+    { src: '../assets/images/chamber-plaque.jpg', cat: 'chambers', label: 'Registration', title: 'Official Chamber Plaque', cap: 'Sulochana Gothwal Law Chambers LLP (LLPIN: ACQ-9915).', contain: true },
+    { src: '../assets/images/meghalaya-high-court.jpg', cat: 'chambers', label: 'High Courts', title: 'High Court of Meghalaya, Shillong', cap: 'Adv. Vikas Gothwal representing Pan-India High Court presence.' },
+    { src: '../assets/images/army-certificate.jpg', cat: 'defence', label: 'Indian Army', title: 'Indian Army Certificate of Appreciation', cap: 'HQ 322 Infantry Brigade (South Western Command), 08 July 2026.', contain: true },
+    { src: '../assets/images/army-khukri-honour.jpg', cat: 'defence', label: 'Indian Army', title: 'Tanot Brigade Khukri Memento', cap: 'Presented on behalf of Col. R. S. Shekhawat & 322 Infantry Brigade.', contain: true },
+    { src: '../assets/images/army-cap-honour.jpg', cat: 'defence', label: 'Indian Army', title: 'Brigade Cap Traditional Honour', cap: 'Senior officers of 322 Infantry Brigade honouring Adv. Vikas Gothwal.' },
+    { src: '../assets/images/army-stage-honour.jpg', cat: 'defence', label: 'Indian Army', title: '322 Infantry Brigade Stage Honour', cap: 'Memento presentation following briefing on new criminal laws.' },
+    { src: '../assets/images/crpf-certificate.jpg', cat: 'defence', label: 'CRPF', title: 'CRPF Jodhpur Commendation Certificate', cap: 'Issued 03 November 2025 by Commandant Shri Sunil Kumar Savita.', contain: true },
+    { src: '../assets/images/bro-memento.jpg', cat: 'defence', label: 'BRO Pune', title: 'BRO / GREF Centre Pune Memento', cap: 'Presented by Lt. Col. Kapil Dev for defence-related legal proceedings.', contain: true },
+    { src: '../assets/images/crpf-shawl-honour.jpg', cat: 'defence', label: 'CRPF', title: 'RTC CRPF Jodhpur Shawl Honour', cap: 'Ceremonial shawl presented by senior CRPF officer.' },
+    { src: '../assets/images/crpf-stage-honour.jpg', cat: 'defence', label: 'CRPF', title: 'RTC CRPF Jodhpur Stage Felicitation', cap: 'Golden memento presentation with senior CRPF officers.' },
+    { src: '../assets/images/signal-regiment-honour.jpg', cat: 'defence', label: 'Signals', title: 'South Western Command Signal Regiment', cap: 'Memento presented by the Sapta Shakti Signals unit.' },
+    { src: '../assets/images/governor-book-meeting.jpg', cat: 'press', label: 'Dignitary', title: 'Presentation of "Police Investigation"', cap: 'Presenting self-authored legal book to then Hon’ble Governor of Rajasthan Shri Kalraj Mishra.' },
+    { src: '../assets/images/gajendra-singh-shekhawat.jpg', cat: 'press', label: 'Courtesy', title: 'With Union Minister Shri Gajendra Singh Shekhawat', cap: 'Courtesy interaction with Hon’ble Union Minister.' },
+    { src: '../assets/images/sudhanshu-trivedi.jpg', cat: 'press', label: 'Courtesy', title: 'With Rajya Sabha MP Dr. Sudhanshu Trivedi', cap: 'Discussion on legal and national policy subjects.' },
+    { src: '../assets/images/meghalaya-deputy-speaker.jpg', cat: 'press', label: 'Courtesy', title: 'Meghalaya Deputy Speaker Meeting', cap: 'With Hon’ble Deputy Speaker Shri Limison D. Sangma.' },
+    { src: '../assets/images/meghalaya-mla-meeting.jpg', cat: 'press', label: 'Courtesy', title: 'Meghalaya MLA Courtesy Visit', cap: 'With Hon’ble MLA Shri Nujorki Sungoh.' },
+    { src: '../assets/images/suvidanand-meeting.jpg', cat: 'press', label: 'Courtesy', title: 'With Former MLA Shri Suvidanand Ji', cap: 'Cordial interaction with senior public representative.' },
+    { src: '../assets/images/axis-bank-news-1.jpg', cat: 'press', label: 'Press', title: 'Axis Bank Honour — Sach Media', cap: 'Press report covering banking law recognition.', contain: true },
+    { src: '../assets/images/axis-bank-news-2.jpg', cat: 'press', label: 'Press', title: 'Axis Bank Honour — Dainik Aas-Paas', cap: 'Coverage of banking & financial law contribution.', contain: true },
+    { src: '../assets/images/crpf-news-clipping.jpg', cat: 'press', label: 'Press', title: 'CRPF Jodhpur Training Press Report', cap: 'Newspaper feature covering session for 1,316 CRPF recruits.', contain: true },
+    { src: '../assets/images/dainik-bhaskar-2026.jpg', cat: 'press', label: 'Press', title: 'Dainik Bhaskar (14 July 2026)', cap: 'Sikar Bhaskar coverage of BNS/BNSS/BSA lecture.', contain: true },
+    { src: '../assets/images/kailashanand-giri-news.jpg', cat: 'press', label: 'Press', title: 'Haridwar Visit — Dainik Bhaskar', cap: 'Press coverage of Adv. Akash Gothwal with Acharya Kailashanand Giri Ji.', contain: true }
   ];
 
   /* ---------- Utilities ---------- */
@@ -249,69 +305,63 @@
   }
 
   function syncLock() {
-    const open = document.querySelector('.backdrop.open, .drawer.open, .declined-overlay.open');
-    document.body.classList.toggle('modal-open', Boolean(open));
+    const anyOpen = document.querySelector('.modal-backdrop.open, .drawer.open, .declined-screen.open');
+    document.body.classList.toggle('modal-open', Boolean(anyOpen));
   }
 
   function openModal(id) {
     const el = document.getElementById(id);
-    if (!el) return;
-    el.classList.add('open');
-    syncLock();
+    if (el) { el.classList.add('open'); syncLock(); }
   }
 
   function closeModal(id) {
     const el = document.getElementById(id);
-    if (!el) return;
-    el.classList.remove('open');
-    syncLock();
+    if (el) { el.classList.remove('open'); syncLock(); }
   }
 
   /* ---------- 1. BCI Rule 36 Disclaimer Gate ---------- */
-  const agreeBtn = document.getElementById('disclaimer-agree-btn');
-  const declineBtn = document.getElementById('disclaimer-decline-btn');
-  const reopenBtn = document.getElementById('reopen-disclaimer-btn');
-  const declinedOverlay = document.getElementById('declined-overlay');
-
+  const declinedScreen = document.getElementById('declined-screen');
   let accepted = false;
   try { accepted = sessionStorage.getItem(BCI_KEY) === 'true'; } catch (e) {}
   if (!accepted) openModal('disclaimer-modal');
 
-  agreeBtn.addEventListener('click', () => {
+  document.getElementById('disclaimer-agree-btn').addEventListener('click', () => {
     try { sessionStorage.setItem(BCI_KEY, 'true'); } catch (e) {}
     closeModal('disclaimer-modal');
-    declinedOverlay.classList.remove('open');
+    declinedScreen.classList.remove('open');
     syncLock();
   });
 
-  declineBtn.addEventListener('click', () => {
+  document.getElementById('disclaimer-decline-btn').addEventListener('click', () => {
     closeModal('disclaimer-modal');
-    declinedOverlay.classList.add('open');
+    declinedScreen.classList.add('open');
     syncLock();
   });
 
-  reopenBtn.addEventListener('click', () => {
-    declinedOverlay.classList.remove('open');
+  document.getElementById('reopen-disclaimer-btn').addEventListener('click', () => {
+    declinedScreen.classList.remove('open');
     openModal('disclaimer-modal');
   });
 
-  ['hero-disclaimer-btn', 'faq-disclaimer-btn', 'footer-disclaimer-btn'].forEach((id) => {
-    const btn = document.getElementById(id);
-    btn && btn.addEventListener('click', () => openModal('disclaimer-modal'));
-  });
+  document.getElementById('footer-disclaimer-btn').addEventListener('click', () => openModal('disclaimer-modal'));
 
-  /* ---------- 2. Placeholder # Links & Mobile Drawer ---------- */
+  /* ---------- 2. Header Adaptive Contrast Over Dark Hero ---------- */
+  const header = document.getElementById('site-header');
+  const hero = document.getElementById('hero');
+  function syncHeaderTheme() {
+    const threshold = (hero ? hero.offsetHeight : 600) - 56;
+    header.classList.toggle('over-hero', window.scrollY < threshold);
+  }
+  window.addEventListener('scroll', syncHeaderTheme, { passive: true });
+  window.addEventListener('resize', syncHeaderTheme);
+  syncHeaderTheme();
+
+  /* ---------- 3. Placeholder # Links & Mobile Drawer ---------- */
   document.querySelectorAll('a[href="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      if (link.classList.contains('brand')) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
       const txt = link.textContent.trim().replace(/\s+/g, ' ');
-      if (txt && txt !== 'All pages') {
-        showToast(`"${txt}" is mapped as a planned page in this Ink demo.`);
-      }
+      if (txt && txt !== 'Pages') showToast(`"${txt}" is mapped as a planned page in this demo.`);
       closeDrawer();
     });
   });
@@ -343,114 +393,186 @@
     if (a.getAttribute('href') !== '#') a.addEventListener('click', closeDrawer);
   });
 
-  /* ---------- 3. Live-Filtered Practice Catalogue ---------- */
-  const listEl = document.getElementById('catalogue-list');
-  const countEl = document.getElementById('catalogue-count');
-  const searchEl = document.getElementById('practice-search');
-  const catButtons = document.querySelectorAll('#practice-filters .filter-pill');
+  /* ---------- 4. Practice Bento Grid (Segmented + Search) ---------- */
+  const bentoGrid = document.getElementById('bento-grid');
+  const practiceSearch = document.getElementById('practice-search');
+  const practiceTabs = document.querySelectorAll('#practice-tabs .seg-btn');
   let activeCat = 'all';
 
-  function renderPractices() {
-    const q = (searchEl.value || '').trim().toLowerCase();
-    const matches = PRACTICES.filter((p) => {
+  function renderBento() {
+    const q = (practiceSearch.value || '').trim().toLowerCase();
+    const rows = PRACTICES.filter((p) => {
       const catOk = activeCat === 'all' || p.cat === activeCat;
-      const qOk = !q || `${p.name} ${p.scope} ${p.forum}`.toLowerCase().includes(q);
+      const qOk = !q || `${p.name} ${p.desc} ${p.forum}`.toLowerCase().includes(q);
       return catOk && qOk;
     });
 
-    listEl.innerHTML = '';
-    countEl.textContent = matches.length === PRACTICES.length
-      ? `Showing all ${PRACTICES.length} practice areas`
-      : `Showing ${matches.length} of ${PRACTICES.length} practice areas`;
-
-    if (!matches.length) {
+    bentoGrid.innerHTML = '';
+    if (!rows.length) {
       const empty = document.createElement('p');
-      empty.className = 'catalogue-empty';
-      empty.textContent = 'No practice areas match that filter. Clear search or switch to All.';
-      listEl.appendChild(empty);
+      empty.className = 'bento-empty';
+      empty.textContent = 'No practice areas match that query. Clear search or choose All.';
+      bentoGrid.appendChild(empty);
       return;
     }
 
-    matches.forEach((p) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'catalogue-row';
-      btn.setAttribute('role', 'listitem');
+    rows.forEach((p) => {
+      const showAll = activeCat === 'all' && !q;
+      const isHero = p.hero && showAll;
+      const isWide = p.wide && showAll;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'practice-card' + (isHero ? ' practice-card--hero' : '') + (isWide ? ' practice-card--wide' : '');
 
-      const name = document.createElement('span');
-      name.className = 'catalogue-name';
-      name.textContent = p.name;
+      if (isHero && p.deskBg) {
+        const bg = document.createElement('img');
+        bg.src = p.deskBg;
+        bg.alt = '';
+        bg.className = 'practice-card--desk-bg';
+        card.appendChild(bg);
+      }
 
-      const scope = document.createElement('span');
-      scope.className = 'catalogue-scope';
-      scope.textContent = p.scope;
+      const inner = document.createElement('div');
+      inner.className = 'practice-card-inner';
 
+      const top = document.createElement('div');
       const forum = document.createElement('span');
-      forum.className = 'catalogue-forum';
+      forum.className = 'practice-forum';
       forum.textContent = p.forum;
 
-      const stateWrap = document.createElement('span');
-      stateWrap.className = 'catalogue-state';
-      const tag = document.createElement('span');
-      tag.className = 'tag ' + (p.active ? 'tag--in' : 'tag--out');
-      tag.textContent = p.state;
-      stateWrap.appendChild(tag);
+      const title = document.createElement('h3');
+      title.className = 'practice-title';
+      title.textContent = p.name;
 
-      btn.append(name, scope, forum, stateWrap);
-      btn.addEventListener('click', () => openInfo({
-        tag: `${p.state} · ${p.forum}`,
-        active: p.active,
+      const desc = document.createElement('p');
+      desc.className = 'practice-desc';
+      desc.textContent = p.desc;
+
+      top.append(forum, title, desc);
+
+      const foot = document.createElement('div');
+      foot.className = 'practice-foot';
+      const label = document.createElement('span');
+      label.className = 'practice-foot-label';
+      label.textContent = 'Scope overview';
+      const plus = document.createElement('span');
+      plus.className = 'plus-circle';
+      plus.setAttribute('aria-hidden', 'true');
+      plus.textContent = '+';
+      foot.append(label, plus);
+
+      inner.append(top, foot);
+      card.appendChild(inner);
+      card.addEventListener('click', () => openInfo({
+        kicker: p.forum,
         title: p.name,
-        body: p.scope,
+        body: p.desc,
         points: p.points
       }));
-      listEl.appendChild(btn);
+      bentoGrid.appendChild(card);
     });
   }
 
-  searchEl.addEventListener('input', renderPractices);
-  catButtons.forEach((btn) => {
+  practiceSearch.addEventListener('input', renderBento);
+  practiceTabs.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeCat = btn.dataset.cat;
-      catButtons.forEach((b) => {
-        const isOn = b === btn;
-        b.classList.toggle('active', isOn);
-        b.setAttribute('aria-selected', String(isOn));
+      practiceTabs.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
       });
-      renderPractices();
+      renderBento();
     });
   });
-  renderPractices();
+  renderBento();
 
-  /* ---------- 4. Partner Profile Disclosure Toggles ---------- */
-  document.querySelectorAll('.partner-toggle').forEach((btn) => {
+  /* ---------- 5. Executive Partner Toggles ---------- */
+  document.querySelectorAll('.exec-toggle').forEach((btn) => {
     btn.addEventListener('click', () => {
       const card = document.getElementById(btn.dataset.target);
       if (!card) return;
       const expanded = card.classList.toggle('expanded');
       btn.setAttribute('aria-expanded', String(expanded));
-      btn.textContent = expanded ? 'Hide details' : 'Full profile';
+      btn.textContent = expanded ? 'Hide details −' : 'View full profile +';
     });
   });
 
-  /* ---------- 5. Info Dialog (Practice & Records) ---------- */
-  const infoTag = document.getElementById('info-tag');
+  /* ---------- 6. Interactive Courts Switcher ---------- */
+  const courtTabsEl = document.getElementById('court-tabs');
+  const stageMedia = document.getElementById('stage-media');
+  const stageImg = document.getElementById('stage-img');
+  const stageKicker = document.getElementById('stage-kicker');
+  const stageTitle = document.getElementById('stage-title');
+  const stageDesc = document.getElementById('stage-desc');
+  const stageChips = document.getElementById('stage-chips');
+
+  function showCourt(idx) {
+    const c = COURTS[idx];
+    if (!c) return;
+    Array.from(courtTabsEl.children).forEach((el, i) => {
+      const on = i === idx;
+      el.classList.toggle('active', on);
+      el.setAttribute('aria-selected', String(on));
+    });
+    stageMedia.classList.toggle('contain-mode', Boolean(c.contain));
+    stageImg.src = c.img;
+    stageImg.alt = c.name;
+    stageKicker.textContent = c.kicker;
+    stageTitle.textContent = c.name;
+    stageDesc.textContent = c.desc;
+    stageChips.innerHTML = '';
+    c.chips.forEach((label) => {
+      const chip = document.createElement('span');
+      chip.className = 'court-chip';
+      chip.textContent = label;
+      stageChips.appendChild(chip);
+    });
+  }
+
+  COURTS.forEach((c, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'court-tab' + (idx === 0 ? ' active' : '');
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(idx === 0));
+
+    const left = document.createElement('div');
+    const name = document.createElement('span');
+    name.className = 'court-tab-name';
+    name.textContent = c.name;
+    const seat = document.createElement('span');
+    seat.className = 'court-tab-seat';
+    seat.textContent = c.seat;
+    left.append(name, seat);
+
+    const code = document.createElement('span');
+    code.className = 'court-tab-code tabular';
+    code.textContent = c.code;
+
+    btn.append(left, code);
+    btn.addEventListener('click', () => showCourt(idx));
+    courtTabsEl.appendChild(btn);
+  });
+  showCourt(0);
+
+  /* ---------- 7. Info Modal (Practice & Press Records) ---------- */
+  const infoKicker = document.getElementById('info-kicker');
   const infoTitle = document.getElementById('info-title');
   const infoBody = document.getElementById('info-body');
-  const infoPoints = document.getElementById('info-points');
+  const infoList = document.getElementById('info-list');
   const infoImgWrap = document.getElementById('info-img-wrap');
   const infoImg = document.getElementById('info-img');
 
   function openInfo(data) {
-    infoTag.textContent = data.tag || '';
-    infoTag.className = 'tag ' + (data.active === false ? 'tag--out' : 'tag--in');
+    infoKicker.textContent = data.kicker || '';
     infoTitle.textContent = data.title || '';
     infoBody.textContent = data.body || '';
-    infoPoints.innerHTML = '';
+    infoList.innerHTML = '';
     (data.points || []).forEach((pt) => {
       const li = document.createElement('li');
       li.textContent = pt;
-      infoPoints.appendChild(li);
+      infoList.appendChild(li);
     });
     if (data.img) {
       infoImg.src = data.img;
@@ -466,11 +588,11 @@
   document.querySelectorAll('[data-record]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const r = RECORDS[btn.dataset.record];
-      if (r) openInfo({ tag: r.tag, active: true, title: r.title, img: r.img, body: r.body, points: r.points });
+      if (r) openInfo(r);
     });
   });
 
-  /* ---------- 6. Lightbox & Archive Modal ---------- */
+  /* ---------- 8. Lightbox & Archive Modal ---------- */
   const lbImg = document.getElementById('lb-img');
   const lbTitle = document.getElementById('lb-title');
   const lbCap = document.getElementById('lb-cap');
@@ -483,12 +605,12 @@
     openModal('lightbox-modal');
   }
 
-  document.querySelectorAll('[data-lb-src]').forEach((btn) => {
-    btn.addEventListener('click', () => openLightbox(btn.dataset.lbSrc, btn.dataset.lbTitle, btn.dataset.lbCap));
+  document.querySelectorAll('[data-lb-src]').forEach((el) => {
+    el.addEventListener('click', () => openLightbox(el.dataset.lbSrc, el.dataset.lbTitle, el.dataset.lbCap));
   });
 
   const archiveGrid = document.getElementById('archive-grid');
-  const archiveTabs = document.querySelectorAll('#archive-filters .filter-pill');
+  const archiveTabs = document.querySelectorAll('#archive-tabs .seg-btn');
 
   function renderArchive(filter) {
     archiveGrid.innerHTML = '';
@@ -498,24 +620,24 @@
       btn.type = 'button';
       btn.className = 'archive-card';
 
-      const frame = document.createElement('div');
-      frame.className = 'photo' + (item.contain ? ' photo--contain' : '');
+      const media = document.createElement('div');
+      media.className = 'archive-media' + (item.contain ? ' contain-mode' : '');
       const img = document.createElement('img');
       img.src = item.src;
       img.alt = item.title;
-      frame.appendChild(img);
+      media.appendChild(img);
 
       const meta = document.createElement('div');
-      meta.className = 'photo-meta';
-      const cap = document.createElement('p');
-      cap.className = 'photo-caption';
-      cap.textContent = item.title;
-      const tag = document.createElement('span');
-      tag.className = 'tag tag--out';
-      tag.textContent = item.tag;
-      meta.append(cap, tag);
+      meta.className = 'archive-meta';
+      const cat = document.createElement('p');
+      cat.className = 'archive-cat';
+      cat.textContent = item.label;
+      const title = document.createElement('p');
+      title.className = 'archive-title';
+      title.textContent = item.title;
+      meta.append(cat, title);
 
-      btn.append(frame, meta);
+      btn.append(media, meta);
       btn.addEventListener('click', () => openLightbox(item.src, item.title, item.cap));
       archiveGrid.appendChild(btn);
     });
@@ -535,17 +657,16 @@
     });
   });
 
-  /* ---------- 7. FAQ Accordion ---------- */
-  document.querySelectorAll('.faq-trigger').forEach((btn) => {
+  /* ---------- 9. FAQ Accordion ---------- */
+  document.querySelectorAll('.faq-q').forEach((btn) => {
     btn.addEventListener('click', () => {
       const item = btn.closest('.faq-item');
       const open = item.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
-      btn.querySelector('.faq-plus').textContent = open ? '−' : '+';
     });
   });
 
-  /* ---------- 8. Bulletin Form ---------- */
+  /* ---------- 10. Bulletin Form ---------- */
   const bForm = document.getElementById('bulletin-form');
   const bInput = document.getElementById('bulletin-email');
   const bMsg = document.getElementById('bulletin-msg');
@@ -553,14 +674,14 @@
     e.preventDefault();
     const val = (bInput.value || '').trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-      bMsg.textContent = 'Enter a valid email address.';
+      bMsg.textContent = 'Please enter a valid email address.';
       return;
     }
     bMsg.textContent = 'Recorded for demo preview.';
     bInput.value = '';
   });
 
-  /* ---------- 9. Close Handlers ---------- */
+  /* ---------- 11. Modal Close Handlers ---------- */
   document.querySelectorAll('[data-close]').forEach((btn) => {
     btn.addEventListener('click', () => closeModal(btn.dataset.close));
   });
