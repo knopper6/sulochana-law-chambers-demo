@@ -1,6 +1,8 @@
-# Sulochana Gothwal Law Chambers LLP — Homepage Demo
+# Sulochana Gothwal Law Chambers LLP — Homepage Demo Variations
 
-Static HTML/CSS/JS homepage demo for **Sulochana Gothwal Law Chambers LLP** (`LLPIN: ACQ-9915`), compliant with Rule 36 of the Bar Council of India Rules.
+Two static HTML/CSS/JS homepage variations for **Sulochana Gothwal Law Chambers LLP** (`LLPIN: ACQ-9915`), compliant with Rule 36 of the Bar Council of India Rules:
 
-- Unbuilt navigation sub-pages are linked with `#` placeholders for approval preview.
-- Includes verbatim BCI Rule 36 disclaimer gate, responsive desktop & mobile layouts, interactive practice-area previews, Pan-India jurisdictions carousel, filterable chambers & recognitions archive, lightbox viewer, media clipping previews, and FAQ accordion.
+1. **Classic Green & Gold Edition (Variation 1):** `https://knopper6.github.io/sulochana-law-chambers-demo/`
+2. **Hallmark Ink Edition (Variation 2):** `https://knopper6.github.io/sulochana-law-chambers-demo/ink/`
+
+Both variations include the verbatim BCI Rule 36 disclaimer gate, responsive desktop & mobile layouts, interactive practice previews, partner profiles, courts & authorities coverage, full 23-item honours & press archive, lightbox viewer, and FAQ accordion.
