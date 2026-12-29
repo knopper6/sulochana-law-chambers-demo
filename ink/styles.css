@@ -306,6 +306,25 @@ button {
   flex-shrink: 0;
 }
 
+.site-header.over-hero .brand-horizontal-logo {
+  filter: brightness(0) invert(1);
+}
+
+.brand-horizontal-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transition: filter var(--t-fast);
+}
+
+.footer-horizontal-logo {
+  height: 40px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
 .brand-mark img {
   width: 100%;
   height: 100%;
@@ -1944,19 +1963,20 @@ button {
 }
 
 .disclaimer-logo {
-  width: 58px;
-  height: 58px;
-  border-radius: 14px;
+  width: 88px;
+  height: 88px;
+  border-radius: 4px;
   overflow: hidden;
-  border: 1.5px solid rgba(140, 109, 63, 0.5);
-  box-shadow: 0 8px 20px rgba(14, 27, 51, 0.16);
+  border: none;
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
   margin-bottom: 12px;
 }
 
 .disclaimer-logo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .disclaimer-firm {
