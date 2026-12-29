@@ -933,7 +933,7 @@ button:hover .photo img {
 }
 
 .partner-media .photo img {
-  object-position: center 18%;
+  object-position: center top;
 }
 
 .partner-role-row {
@@ -1134,6 +1134,10 @@ button:hover .photo img {
   gap: 22px;
   align-items: center;
   padding: 22px 6px;
+}
+
+.record-row > .tag {
+  justify-self: start;
 }
 
 .record-date {
@@ -1585,6 +1589,10 @@ button:hover .photo img {
   padding: 10px;
   display: flex;
   justify-content: center;
+}
+
+.info-img[hidden] {
+  display: none;
 }
 
 .info-img img {
