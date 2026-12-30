@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sulochana Gothwal Law Chambers LLP | Dossier Edition</title>
+  <meta name="description" content="Sulochana Gothwal Law Chambers LLP (LLPIN: ACQ-9915) — Supreme Court of India, All-India High Courts, tribunals, and development authorities. Jaipur head office.">
+  <meta property="og:title" content="Sulochana Gothwal Law Chambers LLP — Dossier Edition">
+  <meta property="og:description" content="Factual chamber record covering practice areas, designated partners, Pan-India courts, armed forces honours, and press coverage under BCI Rule 36.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+
+  <!-- Subtle dyed-paper fiber grain overlay (keeps dark cloth tactile, never obstructs text) -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       BCI RULE 36 DISCLAIMER GATE (Verbatim from LLP_Disclaimer.pdf)
+       ====================================================================== -->
+  <div id="disclaimer-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="disclaimer-heading">
+    <div class="modal-sheet disclaimer-sheet">
+      <div class="tape-strip" aria-hidden="true"><span>RULE 36 · BAR COUNCIL OF INDIA</span></div>
+      <div class="disclaimer-body">
+        <div class="disclaimer-head">
+          <div class="disclaimer-emblem">
+            <img src="../assets/images/logo-square.png" alt="Sulochana Gothwal Law Chambers Official Logo">
+          </div>
+          <div>
+            <p class="mono-kicker">SULOCHANA GOTHWAL LAW CHAMBERS LLP</p>
+            <h2 id="disclaimer-heading" class="display-modal-title">DISCLAIMER &amp; CONFIRMATION</h2>
+            <p class="disclaimer-sub">In accordance with Rule 36 of the Bar Council of India Rules</p>
+          </div>
+        </div>
+
+        <p class="disclaimer-intro">
+          The rules of the Bar Council of India prohibit law firms and advocates from soliciting work or advertising in any manner. By clicking on <strong>&ldquo;I AGREE&rdquo;</strong> below, the user acknowledges and confirms the following:
+        </p>
+
+        <ol class="disclaimer-points">
+          <li>There has been no advertisement, personal communication, solicitation, invitation, or inducement of any sort whatsoever from <strong>Sulochana Gothwal Law Chambers LLP</strong> or any of its partners, associates, or members to solicit any work through this website.</li>
+          <li>The user wishes to gain more information about <strong>Sulochana Gothwal Law Chambers LLP</strong>, its practice areas, and its advocates for his/her own information and use.</li>
+          <li>The information about <strong>Sulochana Gothwal Law Chambers LLP</strong> is provided to the user only on his/her specific request, and any information obtained or materials downloaded from this website are completely at the user&rsquo;s volition. Any transmission, receipt, or use of this site does not create any lawyer-client relationship.</li>
+          <li>The contents of this website are for informational purposes only and should not be interpreted as soliciting or advertisement. <strong>Sulochana Gothwal Law Chambers LLP</strong> is not liable for any consequence of any action taken by the user relying on material or information provided under this website. In cases where the user has any legal issues, he/she in all cases must seek independent legal advice.</li>
+        </ol>
+
+        <div class="disclaimer-actions">
+          <button type="button" id="disclaimer-decline-btn" class="btn-crease">DECLINE / EXIT</button>
+          <button type="button" id="disclaimer-agree-btn" class="btn-tape">I AGREE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Declined Overlay -->
+  <div id="declined-screen" class="declined-screen" role="alertdialog" aria-modal="true" aria-labelledby="declined-title">
+    <div class="declined-sheet">
+      <div class="disclaimer-emblem declined-emblem">
+        <img src="../assets/images/logo-square.png" alt="Sulochana Gothwal Law Chambers Logo">
+      </div>
+      <p class="mono-kicker">ACCESS PAUSED · RULE 36</p>
+      <h2 id="declined-title" class="display-modal-title">Acknowledgement Required</h2>
+      <p class="declined-copy">To comply with Rule 36 of the Bar Council of India Rules, informational access to the Sulochana Gothwal Law Chambers LLP website requires your confirmation of the disclaimer terms.</p>
+      <button type="button" id="reopen-disclaimer-btn" class="btn-tape">Review Disclaimer</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SLENDER CAUSE-LIST TOP RIBBON (52px)
+       ====================================================================== -->
+  <header id="site-header" class="top-ribbon">
+    <div class="ribbon-inner">
+      <a href="#top" class="ribbon-brand" aria-label="Sulochana Gothwal Law Chambers LLP Home">
+        <img src="../assets/images/logo-horizontal.png" alt="Sulochana Gothwal Law Chambers" class="ribbon-logo">
+      </a>
+
+      <nav class="ribbon-nav" aria-label="Primary navigation">
+        <a href="#practices" class="ribbon-link">Practices</a>
+        <a href="#partners" class="ribbon-link">Partners</a>
+        <a href="#courts" class="ribbon-link">Courts</a>
+        <a href="#records" class="ribbon-link">Records</a>
+        <div class="ribbon-dropdown">
+          <button type="button" id="pages-menu-btn" class="ribbon-link ribbon-drop-btn" aria-expanded="false" aria-controls="pages-menu">
+            Pages <span aria-hidden="true">&#9662;</span>
+          </button>
+          <div id="pages-menu" class="drop-sheet" role="menu" aria-label="Planned pages">
+            <p class="drop-group-label">Chamber Directory</p>
+            <a href="#" role="menuitem">Our Chamber &amp; Overview</a>
+            <a href="#" role="menuitem">Leadership &amp; Partners</a>
+            <a href="#" role="menuitem">Pan-India Advocates Network</a>
+            <a href="#" role="menuitem">Mission &amp; Principles</a>
+            <a href="#" role="menuitem">BCI Rule 36 Compliance</a>
+            <p class="drop-group-label">Public Record</p>
+            <a href="#" role="menuitem">Armed Forces &amp; CRPF Honours</a>
+            <a href="#" role="menuitem">Press &amp; Legal Lectures</a>
+            <a href="#" role="menuitem">Publications &amp; Research</a>
+            <a href="#" role="menuitem">Gallery &amp; Careers</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="ribbon-actions">
+        <a href="#contact" class="ribbon-contact-tab">Contact</a>
+        <button type="button" id="mobile-toggle" class="ribbon-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="mono-kicker">INDEX · LLPIN ACQ-9915</span>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#top" class="drawer-link"><span class="idx">00</span>Dossier Cover</a>
+      <a href="#practices" class="drawer-link"><span class="idx">01</span>Practice Ledger (15)</a>
+      <a href="#partners" class="drawer-link"><span class="idx">02</span>Designated Partners</a>
+      <a href="#courts" class="drawer-link"><span class="idx">03</span>Pan-India Jurisdictions</a>
+      <a href="#records" class="drawer-link"><span class="idx">04</span>Honours &amp; Evidence</a>
+      <a href="#press" class="drawer-link"><span class="idx">05</span>Press Clippings</a>
+      <a href="#faq" class="drawer-link"><span class="idx">06</span>Procedural FAQ</a>
+      <a href="#contact" class="drawer-link"><span class="idx">07</span>Jaipur Head Office</a>
+    </nav>
+    <div class="drawer-sub">
+      <p class="mono-kicker">Planned Sub-Pages</p>
+      <a href="#">Our Chamber &amp; Overview</a>
+      <a href="#">Pan-India Advocates Network</a>
+      <a href="#">Publications &amp; Research</a>
+      <a href="#">Careers &amp; Gallery</a>
+    </div>
+    <div class="drawer-foot">
+      <a href="tel:01412984488">0141-2984488</a>
+      <span>Mansarovar, Jaipur, Rajasthan</span>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- ======================================================================
+         1. THE SINGLE FOLDED MONOLITH (Hero with 4-Tab Swap Spine)
+         ====================================================================== -->
+    <section class="monolith-wrap" aria-label="Chamber Dossier Cover">
+      <div class="monolith" id="hero-monolith">
+        <!-- Dog-ear corner fold -->
+        <div class="dog-ear" aria-hidden="true"></div>
+
+        <!-- Swappable Open Sheet Stage -->
+        <div class="monolith-stage" id="monolith-stage">
+
+          <!-- PLATE 01: BRIEF -->
+          <article class="fold-plate active" id="plate-brief" role="tabpanel" aria-labelledby="tab-brief">
+            <div class="plate-brief-grid">
+              <div class="plate-brief-copy">
+                <div class="tape-tag" aria-label="Filing registration">
+                  <span class="tape-dot" aria-hidden="true"></span>
+                  <span>LLPIN: ACQ-9915 &nbsp;·&nbsp; JAIPUR &nbsp;·&nbsp; CLASS 45 TM</span>
+                </div>
+
+                <div class="hero-wordmark-block">
+                  <p class="hero-court-line">Supreme Court of India &nbsp;/&nbsp; High Courts &nbsp;/&nbsp; Tribunals</p>
+                  <h1 class="monolith-title">
+                    SULOCHANA<br>
+                    GOTHWAL<br>
+                    <span class="title-indent">LAW CHAMBERS</span>
+                    <span class="title-llp">LLP</span>
+                  </h1>
+                </div>
+
+                <p class="monolith-lead">
+                  Advocates &amp; legal consultants representing institutional, corporate, defence, and individual matters across India from Sulochana Tower, Mansarovar, Jaipur.
+                </p>
+
+                <div class="monolith-actions">
+                  <a href="#practices" class="btn-tape">Open Practice Ledger</a>
+                  <a href="#courts" class="btn-crease">Explore Courts</a>
+                </div>
+
+                <dl class="cover-meta">
+                  <div>
+                    <dt>Apex Seat</dt>
+                    <dd>New Delhi · SCBA</dd>
+                  </div>
+                  <div>
+                    <dt>Head Office</dt>
+                    <dd>0141-2984488</dd>
+                  </div>
+                  <div>
+                    <dt>Scope</dt>
+                    <dd>15 Practice Areas</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="plate-brief-media">
+                <img src="../assets/images/dossier-hero-fold.jpg" alt="Bound oxblood cloth legal dossiers tied with crimson judicial tape on dark basalt stone">
+                <div class="fold-seam-shadow" aria-hidden="true"></div>
+                <div class="media-stamp">
+                  <span>FILE 01 / 04</span>
+                  <span>SGLC · EST. JAIPUR</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PLATE 02: COUNSEL -->
+          <article class="fold-plate" id="plate-counsel" role="tabpanel" aria-labelledby="tab-counsel" hidden>
+            <div class="plate-alt-inner">
+              <div class="plate-alt-head">
+                <div>
+                  <p class="mono-kicker tape-text">SHEET 02 · DESIGNATED PARTNERS</p>
+                  <h2 class="plate-alt-title">Two Partners Leading Pan-India Matters</h2>
+                </div>
+                <a href="#partners" class="btn-crease">Full Profiles &darr;</a>
+              </div>
+
+              <div class="swap-counsel-grid">
+                <div class="swap-partner">
+                  <div class="swap-portrait">
+                    <img src="../assets/images/vikas-gothwal-portrait.jpg" alt="Advocate Vikas Gothwal" class="portrait-vikas">
+                  </div>
+                  <div class="swap-partner-info">
+                    <span class="mono-kicker">01 · SCBA &amp; RHCBA</span>
+                    <h3>Adv. Vikas Gothwal</h3>
+                    <p>Co-Founder &amp; Designated Partner. Supreme Court of India &amp; Rajasthan High Court. Author of <em>&ldquo;Police Investigation&rdquo;</em>.</p>
+                  </div>
+                </div>
+
+                <div class="swap-partner">
+                  <div class="swap-portrait">
+                    <img src="../assets/images/akash-gothwal-portrait.jpg" alt="Advocate Akash Gothwal" class="portrait-akash">
+                  </div>
+                  <div class="swap-partner-info">
+                    <span class="mono-kicker">02 · PAN-INDIA OPERATIONS</span>
+                    <h3>Adv. Akash Gothwal</h3>
+                    <p>Co-Founder &amp; Designated Partner. Supreme Court of India. Founder, Sulochana Gothwal Foundation.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PLATE 03: FORUMS -->
+          <article class="fold-plate" id="plate-forums" role="tabpanel" aria-labelledby="tab-forums" hidden>
+            <div class="plate-alt-inner">
+              <div class="plate-alt-head">
+                <div>
+                  <p class="mono-kicker tape-text">SHEET 03 · JUDICIAL SEAT INDEX</p>
+                  <h2 class="plate-alt-title">Courts, Tribunals &amp; Regulators</h2>
+                </div>
+                <a href="#courts" class="btn-crease">Open Corridor &darr;</a>
+              </div>
+
+              <div class="swap-forums-grid">
+                <div class="swap-forums-list">
+                  <div class="swap-forum-row"><span class="code">SCI</span><span>Supreme Court of India</span><span class="loc">New Delhi</span></div>
+                  <div class="swap-forum-row"><span class="code">RHC</span><span>Rajasthan High Court</span><span class="loc">Jaipur &amp; Jodhpur</span></div>
+                  <div class="swap-forum-row"><span class="code">MHC</span><span>High Court of Meghalaya</span><span class="loc">Shillong</span></div>
+                  <div class="swap-forum-row"><span class="code">DEL</span><span>Delhi High Court</span><span class="loc">New Delhi</span></div>
+                  <div class="swap-forum-row"><span class="code">BOM</span><span>Bombay High Court</span><span class="loc">Mumbai &amp; Benches</span></div>
+                  <div class="swap-forum-row"><span class="code">ALL</span><span>Allahabad High Court</span><span class="loc">Prayagraj &amp; Lucknow</span></div>
+                  <div class="swap-forum-row"><span class="code">DRT</span><span>DRT &amp; DRAT</span><span class="loc">Banking &amp; SARFAESI</span></div>
+                  <div class="swap-forum-row"><span class="code">AFT</span><span>NCLT, CAT &amp; Armed Forces Tribunal</span><span class="loc">Statutory</span></div>
+                  <div class="swap-forum-row"><span class="code">DEV</span><span>DDA, JDA, HUDA, MHADA, BDA &amp; RERA</span><span class="loc">Urban Land</span></div>
+                </div>
+                <div class="swap-forum-photo">
+                  <img src="../assets/images/meghalaya-high-court.jpg" alt="Advocate Vikas Gothwal outside the High Court of Meghalaya in Shillong">
+                  <span class="swap-photo-cap">High Court of Meghalaya, Shillong</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PLATE 04: RECORDS -->
+          <article class="fold-plate" id="plate-records" role="tabpanel" aria-labelledby="tab-records" hidden>
+            <div class="plate-alt-inner">
+              <div class="plate-alt-head">
+                <div>
+                  <p class="mono-kicker tape-text">SHEET 04 · DATED PUBLIC RECORD</p>
+                  <h2 class="plate-alt-title">Briefings, Certificates &amp; Press</h2>
+                </div>
+                <a href="#press" class="btn-crease">Read Clippings &darr;</a>
+              </div>
+
+              <div class="swap-records-grid">
+                <div class="swap-record-list">
+                  <div class="swap-record-item">
+                    <span class="code">14 JUL 2026</span>
+                    <strong>Dainik Bhaskar — 322 Infantry Brigade</strong>
+                    <p>Coverage of Adv. Vikas Gothwal briefing Indian Army officers on BNS, BNSS, and BSA.</p>
+                  </div>
+                  <div class="swap-record-item">
+                    <span class="code">08 JUL 2026</span>
+                    <strong>Indian Army Certificate of Appreciation</strong>
+                    <p>HQ 322 Infantry Brigade (Tanot Brigade), South Western Command.</p>
+                  </div>
+                  <div class="swap-record-item">
+                    <span class="code">03 NOV 2025</span>
+                    <strong>RTC CRPF Jodhpur — 1,316 Recruits</strong>
+                    <p>Legal training lecture and commendation from Commandant Shri Sunil Kumar Savita.</p>
+                  </div>
+                  <div class="swap-record-item">
+                    <span class="code">REGIONAL</span>
+                    <strong>Axis Bank Rajasthan Recognition</strong>
+                    <p>Reported by Sach Media and Dainik Aas-Paas for banking &amp; DRT/SARFAESI service.</p>
+                  </div>
+                </div>
+                <div class="swap-record-cert">
+                  <img src="../assets/images/army-certificate.jpg" alt="Indian Army Certificate of Appreciation dated 08 July 2026">
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Right-Edge Stitched Filing Spine (4 Swap Tabs) -->
+        <nav class="swap-spine" role="tablist" aria-label="Swap dossier front sheet">
+          <button type="button" class="spine-tab active" id="tab-brief" role="tab" aria-selected="true" aria-controls="plate-brief" data-plate="brief">
+            <span class="spine-num">01</span>
+            <span class="spine-label">Brief</span>
+          </button>
+          <button type="button" class="spine-tab" id="tab-counsel" role="tab" aria-selected="false" aria-controls="plate-counsel" data-plate="counsel">
+            <span class="spine-num">02</span>
+            <span class="spine-label">Counsel</span>
+          </button>
+          <button type="button" class="spine-tab" id="tab-forums" role="tab" aria-selected="false" aria-controls="plate-forums" data-plate="forums">
+            <span class="spine-num">03</span>
+            <span class="spine-label">Forums</span>
+          </button>
+          <button type="button" class="spine-tab" id="tab-records" role="tab" aria-selected="false" aria-controls="plate-records" data-plate="records">
+            <span class="spine-num">04</span>
+            <span class="spine-label">Records</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. PRACTICE LEDGER (Scored 15-Row Index + Swapped Open Brief)
+         ====================================================================== -->
+    <section id="practices" class="folio-section">
+      <div class="folio-inner">
+        <div class="section-bar">
+          <div>
+            <p class="mono-kicker">SECTION 01 · SUBJECT MATTER INDEX</p>
+            <h2 class="section-display">Practice Ledger</h2>
+          </div>
+          <p class="section-note">Select any docket line to unfold its scope summary. All descriptions are strictly factual under Rule 36.</p>
+        </div>
+
+        <div class="ledger-controls">
+          <div class="filter-tabs" id="practice-filters" role="tablist" aria-label="Filter practice areas">
+            <button type="button" class="filter-btn active" data-cat="all" role="tab" aria-selected="true">All <span>15</span></button>
+            <button type="button" class="filter-btn" data-cat="appellate" role="tab" aria-selected="false">Appellate <span>03</span></button>
+            <button type="button" class="filter-btn" data-cat="banking" role="tab" aria-selected="false">Banking &amp; Corp <span>05</span></button>
+            <button type="button" class="filter-btn" data-cat="criminal" role="tab" aria-selected="false">Criminal &amp; Civil <span>03</span></button>
+            <button type="button" class="filter-btn" data-cat="authorities" role="tab" aria-selected="false">Authorities &amp; Defence <span>04</span></button>
+          </div>
+          <div class="ledger-search-wrap">
+            <label for="ledger-search" class="sr-only">Filter practice index</label>
+            <input type="search" id="ledger-search" class="ledger-search" placeholder="Search statute, forum, matter...">
+          </div>
+        </div>
+
+        <div class="ledger-spread">
+          <div class="ledger-list" id="ledger-list" role="list" aria-label="15 Practice Areas"></div>
+
+          <aside class="ledger-sheet" id="ledger-sheet" aria-live="polite">
+            <div class="sheet-top-rule">
+              <span id="sheet-index" class="mono-kicker tape-text">NO. 01</span>
+              <span id="sheet-forum" class="mono-kicker">SUPREME COURT · SCI</span>
+            </div>
+            <h3 id="sheet-title" class="sheet-title">Supreme Court &amp; SLPs</h3>
+            <p id="sheet-desc" class="sheet-desc"></p>
+            <ul id="sheet-points" class="sheet-points"></ul>
+            <p class="sheet-disclaimer">Factual scope summary provided for general information only under Bar Council of India Rule 36.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. DESIGNATED PARTNERS DIPTYCH (Folded Book Gutter Spread)
+         ====================================================================== -->
+    <section id="partners" class="folio-section folio-deep">
+      <div class="folio-inner">
+        <div class="section-bar">
+          <div>
+            <p class="mono-kicker">SECTION 02 · CHAMBER LEADERSHIP</p>
+            <h2 class="section-display">Designated Partners</h2>
+          </div>
+          <a href="#" class="text-tab-link">Full Advocate Network &rarr;</a>
+        </div>
+
+        <div class="diptych">
+          <!-- Left Page: Adv. Vikas Gothwal -->
+          <article class="diptych-page" id="partner-vikas">
+            <div class="partner-top">
+              <div class="partner-frame">
+                <img src="../assets/images/vikas-gothwal-portrait.jpg" alt="Advocate Vikas Gothwal" class="portrait-vikas">
+              </div>
+              <div class="partner-id">
+                <span class="mono-kicker tape-text">PARTNER 01 · SCBA</span>
+                <h3 class="partner-display-name">Adv. Vikas<br>Gothwal</h3>
+                <p class="partner-role">Co-Founder &amp; Designated Partner</p>
+                <p class="partner-bar">Supreme Court of India &amp; Rajasthan High Court</p>
+              </div>
+            </div>
+
+            <p class="partner-summary">
+              Registered member of the Supreme Court Bar Association (SCBA), New Delhi, and Rajasthan High Court Bar Association. Author of <em>&ldquo;Police Investigation&rdquo;</em>, practising in constitutional, banking, criminal, corporate, and armed forces legal affairs nationwide.
+            </p>
+
+            <div class="partner-drawer" id="vikas-drawer">
+              <ul class="detail-ledger">
+                <li><span>Appellate</span>Special Leave Petitions (SLPs), Article 32 &amp; High Court Writs, Transfer Petitions, and civil/criminal appeals.</li>
+                <li><span>Banking</span>DRT, DRAT, and SARFAESI Act representation involving banks and financial institutions.</li>
+                <li><span>Board Roles</span>Director/Managing Director — Shree Vansh Asset Pvt Ltd; Shree Kripa Lands &amp; Developers Pvt Ltd.</li>
+                <li><span>Honours</span>Commended by HQ 322 Infantry Brigade (Indian Army), CRPF RTC Jodhpur, BRO / GREF Centre Pune, Signal Regiment, and Axis Bank Rajasthan.</li>
+                <li><span>Public</span>Former State Vice President (Youth Wing), Rajasthan Gaud Brahmin Mahasabha; State General Secretary (Law), Brahmin Aarakshan Manch.</li>
+              </ul>
+            </div>
+
+            <button type="button" class="crease-toggle" data-target="partner-vikas" aria-expanded="false" aria-controls="vikas-drawer">
+              <span>Unfold full record</span>
+              <span class="toggle-sym" aria-hidden="true">+</span>
+            </button>
+          </article>
+
+          <!-- Vertical Book Gutter Crease -->
+          <div class="gutter-fold" aria-hidden="true"></div>
+
+          <!-- Right Page: Adv. Akash Gothwal -->
+          <article class="diptych-page" id="partner-akash">
+            <div class="partner-top">
+              <div class="partner-frame">
+                <img src="../assets/images/akash-gothwal-portrait.jpg" alt="Advocate Akash Gothwal" class="portrait-akash">
+              </div>
+              <div class="partner-id">
+                <span class="mono-kicker tape-text">PARTNER 02 · PAN-INDIA</span>
+                <h3 class="partner-display-name">Adv. Akash<br>Gothwal</h3>
+                <p class="partner-role">Co-Founder &amp; Designated Partner</p>
+                <p class="partner-bar">Advocate, Supreme Court of India</p>
+              </div>
+            </div>
+
+            <p class="partner-summary">
+              Directs the chamber&rsquo;s Pan-India legal operations, institutional case research, and coordination across associate counsel. Focuses on civil, constitutional, commercial, arbitration, real estate, and criminal appellate litigation.
+            </p>
+
+            <div class="partner-drawer" id="akash-drawer">
+              <ul class="detail-ledger">
+                <li><span>Appellate</span>Drafting and representation in civil, constitutional, service matters, and public interest proceedings.</li>
+                <li><span>Commercial</span>Land and real estate disputes, contract law, arbitration, and corporate/banking client coordination.</li>
+                <li><span>Criminal</span>Bail applications, quashing petitions, preventive laws, and trial-to-appellate strategy.</li>
+                <li><span>Operations</span>Leads legal research and coordinates the chamber&rsquo;s nationwide network of associate advocates.</li>
+                <li><span>Civic</span>Founder, Sulochana Gothwal Foundation (legal aid &amp; awareness); former Chairperson, Rajasthan State Soft Hockey Federation.</li>
+              </ul>
+            </div>
+
+            <button type="button" class="crease-toggle" data-target="partner-akash" aria-expanded="false" aria-controls="akash-drawer">
+              <span>Unfold full record</span>
+              <span class="toggle-sym" aria-hidden="true">+</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PAN-INDIA JUDICIAL CORRIDOR (Horizontal Thread Rail + Seat Plate)
+         ====================================================================== -->
+    <section id="courts" class="folio-section">
+      <div class="folio-inner">
+        <div class="section-bar">
+          <div>
+            <p class="mono-kicker">SECTION 03 · TERRITORIAL REACH</p>
+            <h2 class="section-display">Pan-India Corridor</h2>
+          </div>
+          <p class="section-note">Select a court or statutory body along the rail to inspect the corresponding chamber record.</p>
+        </div>
+
+        <div class="corridor-rail" id="corridor-rail" role="tablist" aria-label="Jurisdictions corridor"></div>
+
+        <div class="seat-folio">
+          <div class="seat-media" id="seat-media">
+            <img id="seat-img" src="../assets/images/dossier-hero-fold.jpg" alt="Supreme Court of India">
+          </div>
+          <div class="seat-copy">
+            <div class="sheet-top-rule">
+              <span id="seat-code" class="mono-kicker tape-text">SCI</span>
+              <span id="seat-loc" class="mono-kicker">New Delhi · Apex Forum</span>
+            </div>
+            <h3 id="seat-title" class="seat-title">Supreme Court of India</h3>
+            <p id="seat-desc" class="sheet-desc"></p>
+            <ul id="seat-chips" class="seat-tags"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. HONOURS & EVIDENCE PROOF SHEET (Uniform Dark Matte, Zero Cropping)
+         ====================================================================== -->
+    <section id="records" class="folio-section folio-deep">
+      <div class="folio-inner">
+        <div class="section-bar">
+          <div>
+            <p class="mono-kicker">SECTION 04 · PHOTOGRAPHIC RECORD</p>
+            <h2 class="section-display">Proof Sheet</h2>
+          </div>
+          <button type="button" id="open-archive-btn" class="btn-crease">Open 23-Item Archive</button>
+        </div>
+
+        <div class="proof-top-grid">
+          <button type="button" class="proof-plate proof-plate--lead" data-lb-src="../assets/images/chamber-interior.jpg" data-lb-title="Executive Chambers, Sulochana Tower" data-lb-cap="Modern chamber interior and conference hall at Mansarovar, Jaipur.">
+            <div class="proof-img-box cover-box">
+              <img src="../assets/images/chamber-interior.jpg" alt="Sulochana Tower executive chamber interior">
+            </div>
+            <div class="proof-meta">
+              <span class="proof-no">PL.01 · HEAD OFFICE</span>
+              <span class="proof-title">Executive Chambers, Sulochana Tower, Jaipur</span>
+            </div>
+          </button>
+
+          <div class="proof-side-stack">
+            <button type="button" class="proof-plate" data-lb-src="../assets/images/meghalaya-high-court.jpg" data-lb-title="High Court of Meghalaya, Shillong" data-lb-cap="Adv. Vikas Gothwal representing Pan-India High Court presence in North-East India.">
+              <div class="proof-img-box contain-box">
+                <img src="../assets/images/meghalaya-high-court.jpg" alt="High Court of Meghalaya Shillong exterior with Advocate Vikas Gothwal">
+              </div>
+              <div class="proof-meta">
+                <span class="proof-no">PL.02 · HIGH COURTS</span>
+                <span class="proof-title">High Court of Meghalaya, Shillong</span>
+              </div>
+            </button>
+
+            <button type="button" class="proof-plate" data-lb-src="../assets/images/chamber-plaque.jpg" data-lb-title="Official Chamber Plaque (LLPIN: ACQ-9915)" data-lb-cap="Sulochana Gothwal Law Chambers LLP — Vinayak Vihar, Mansarovar, Jaipur.">
+              <div class="proof-img-box contain-box">
+                <img src="../assets/images/chamber-plaque.jpg" alt="Official plaque of Sulochana Gothwal Law Chambers LLP">
+              </div>
+              <div class="proof-meta">
+                <span class="proof-no">PL.03 · REGISTRATION</span>
+                <span class="proof-title">Official Chamber Plaque — LLPIN: ACQ-9915</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="proof-bottom-grid">
+          <button type="button" class="proof-plate" data-lb-src="../assets/images/army-stage-honour.jpg" data-lb-title="322 Infantry Brigade (Tanot Brigade)" data-lb-cap="Memento presented after addressing Indian Army officers on BNS, BNSS, and BSA.">
+            <div class="proof-img-box contain-box">
+              <img src="../assets/images/army-stage-honour.jpg" alt="Indian Army 322 Infantry Brigade stage honour presentation">
+            </div>
+            <div class="proof-meta">
+              <span class="proof-no">PL.04 · INDIAN ARMY</span>
+              <span class="proof-title">322 Infantry Brigade (Tanot) Honour</span>
+            </div>
+          </button>
+
+          <button type="button" class="proof-plate" data-lb-src="../assets/images/crpf-stage-honour.jpg" data-lb-title="RTC CRPF Jodhpur Commendation" data-lb-cap="Felicitation by Commandant Shri Sunil Kumar Savita following training for 1,316 recruits.">
+            <div class="proof-img-box cover-box cover-top">
+              <img src="../assets/images/crpf-stage-honour.jpg" alt="RTC CRPF Jodhpur stage honour">
+            </div>
+            <div class="proof-meta">
+              <span class="proof-no">PL.05 · CRPF</span>
+              <span class="proof-title">RTC CRPF Jodhpur Stage Honour</span>
+            </div>
+          </button>
+
+          <button type="button" class="proof-plate" data-lb-src="../assets/images/bro-memento.jpg" data-lb-title="BRO / GREF Centre Pune Memento" data-lb-cap="Presented by Lt. Col. Kapil Dev acknowledging defence-related legal representation.">
+            <div class="proof-img-box contain-box">
+              <img src="../assets/images/bro-memento.jpg" alt="Border Roads Organisation GREF Centre Pune memento">
+            </div>
+            <div class="proof-meta">
+              <span class="proof-no">PL.06 · BRO PUNE</span>
+              <span class="proof-title">BRO / GREF Centre Pune Memento</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. PRESS & CITATIONS LEDGER (Horizontal Broadsheet Rows)
+         ====================================================================== -->
+    <section id="press" class="folio-section">
+      <div class="folio-inner">
+        <div class="section-bar">
+          <div>
+            <p class="mono-kicker">SECTION 05 · PRESS &amp; CERTIFICATES</p>
+            <h2 class="section-display">Dated Citations</h2>
+          </div>
+          <p class="section-note">Unedited newspaper features and official certificates kept as factual records.</p>
+        </div>
+
+        <div class="citations-list">
+          <button type="button" class="citation-row" data-record="army-lecture">
+            <div class="citation-thumb">
+              <img src="../assets/images/dainik-bhaskar-card.jpg" alt="Dainik Bhaskar 14 July 2026 clipping">
+            </div>
+            <div class="citation-date">14 JUL 2026<span>Dainik Bhaskar</span></div>
+            <div class="citation-body">
+              <h3>New Criminal Laws Briefing — 322 Infantry Brigade</h3>
+              <p>Sikar Bhaskar coverage of Adv. Vikas Gothwal addressing officers of Tanot Brigade, Jaipur, on BNS, BNSS, and BSA.</p>
+            </div>
+            <span class="citation-action">Inspect &rarr;</span>
+          </button>
+
+          <button type="button" class="citation-row" data-record="army-cert">
+            <div class="citation-thumb">
+              <img src="../assets/images/army-certificate.jpg" alt="Indian Army Certificate of Appreciation">
+            </div>
+            <div class="citation-date">08 JUL 2026<span>South Western Command</span></div>
+            <div class="citation-body">
+              <h3>Certificate of Appreciation — Indian Army</h3>
+              <p>Formal recognition issued by HQ 322 Infantry Brigade for dedicated legal support to Armed Forces personnel.</p>
+            </div>
+            <span class="citation-action">Inspect &rarr;</span>
+          </button>
+
+          <button type="button" class="citation-row" data-record="crpf-session">
+            <div class="citation-thumb">
+              <img src="../assets/images/crpf-news-card.jpg" alt="CRPF Jodhpur training press report">
+            </div>
+            <div class="citation-date">03 NOV 2025<span>RTC CRPF Jodhpur</span></div>
+            <div class="citation-body">
+              <h3>Legal Training Session for 1,316 CRPF Recruits</h3>
+              <p>Press coverage of structured criminal law briefing and commendation by Commandant Shri Sunil Kumar Savita.</p>
+            </div>
+            <span class="citation-action">Inspect &rarr;</span>
+          </button>
+
+          <button type="button" class="citation-row" data-record="axis-recognition">
+            <div class="citation-thumb">
+              <img src="../assets/images/axis-bank-news-2.jpg" alt="Axis Bank recognition clipping">
+            </div>
+            <div class="citation-date">REGIONAL<span>Sach Media / Aas-Paas</span></div>
+            <div class="citation-body">
+              <h3>State-Level Recognition by Axis Bank Officials</h3>
+              <p>Joint honour presented in Rajasthan recognizing banking, DRT, and SARFAESI Act representation.</p>
+            </div>
+            <span class="citation-action">Inspect &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. PROCEDURAL FAQ (Scored Accordion)
+         ====================================================================== -->
+    <section id="faq" class="folio-section folio-deep">
+      <div class="folio-inner faq-layout">
+        <div class="faq-rail">
+          <p class="mono-kicker">SECTION 06 · NOTES</p>
+          <h2 class="section-display">Procedural FAQ</h2>
+          <p class="section-note">Direct answers on scope, Pan-India jurisdiction, Jaipur office details, and Bar Council Rule 36.</p>
+        </div>
+
+        <div class="faq-ledger" id="faq-ledger">
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-qno">Q.01</span>
+              <span class="faq-qtext">What courts and tribunals does the chamber appear before?</span>
+              <span class="faq-sym" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel"><p>The chamber represents matters before the Supreme Court of India, Rajasthan High Court (Jaipur &amp; Jodhpur), High Court of Meghalaya, Delhi, Bombay, and Allahabad High Courts, DRT/DRAT, NCLT, CAT, Armed Forces Tribunal (AFT), and urban authorities including DDA, JDA, HUDA, MHADA, BDA, and RERA.</p></div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-qno">Q.02</span>
+              <span class="faq-qtext">What are the primary areas of legal practice?</span>
+              <span class="faq-sym" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel"><p>Supreme Court SLPs, Constitutional Writs, Banking &amp; SARFAESI Act proceedings, Criminal Defense &amp; Bail, Civil &amp; Real Estate disputes, Corporate &amp; NCLT matters, Arbitration, Service Law, Development Authority matters, NRI Property Management, and Defence Law.</p></div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-qno">Q.03</span>
+              <span class="faq-qtext">Does the chamber assist with matters outside Rajasthan?</span>
+              <span class="faq-sym" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel"><p>Yes. Through the Supreme Court practice in New Delhi and a coordinated network of associate advocates, the chamber handles matters across northern, western, southern, and north-eastern states of India.</p></div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-qno">Q.04</span>
+              <span class="faq-qtext">Where is the registered head office located?</span>
+              <span class="faq-sym" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel"><p>Sulochana Tower, Plot No. 17, Pandit Kevalram Gothwal Marg, Vinayak Vihar, Ganpatpura, Mansarovar, Jaipur, Rajasthan (LLPIN: ACQ-9915).</p></div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-qno">Q.05</span>
+              <span class="faq-qtext">Does viewing this website create a lawyer-client relationship?</span>
+              <span class="faq-sym" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel"><p>No. As stated in the Bar Council of India Rule 36 Disclaimer, any transmission, receipt, or use of information on this website is solely informational and does not create any lawyer-client relationship.</p></div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-qno">Q.06</span>
+              <span class="faq-qtext">How can administrative queries reach the office?</span>
+              <span class="faq-sym" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel"><p>Direct telephone enquiries to 0141-2984488 or email SulochanaGothwallawchambers@gmail.com.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       STITCHED BACK-COVER FOOTER
+       ====================================================================== -->
+  <footer id="contact" class="back-cover">
+    <div class="back-cover-seam">
+      <span class="seam-tab">END OF BRIEF &nbsp;·&nbsp; LLPIN: ACQ-9915</span>
+    </div>
+
+    <div class="folio-inner footer-grid">
+      <div>
+        <img src="../assets/images/logo-horizontal.png" alt="Sulochana Gothwal Law Chambers" class="footer-logo">
+        <p class="mono-kicker footer-reg">LLPIN: ACQ-9915 &nbsp;·&nbsp; CLASS 45 TRADEMARK</p>
+        <p class="footer-copy">Factual legal bulletins and statutory updates published for general informational purposes only.</p>
+        <form id="newsletter-form" class="bulletin-form" novalidate>
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="name@example.com" required>
+          <button type="submit">Log</button>
+        </form>
+        <p id="newsletter-feedback" class="bulletin-feedback" aria-live="polite"></p>
+      </div>
+
+      <div>
+        <p class="footer-heading">Important Links</p>
+        <ul class="footer-list">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About the Chamber</a></li>
+          <li><a href="#">Leadership &amp; Partners</a></li>
+          <li><a href="#">Jurisdictions</a></li>
+          <li><a href="#">Honours &amp; Media</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><button type="button" id="footer-disclaimer-btn" class="footer-btn-link">BCI Rule 36 Disclaimer</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-heading">Practice Areas</p>
+        <ul class="footer-list">
+          <li><a href="#">Supreme Court &amp; SLPs</a></li>
+          <li><a href="#">Constitutional &amp; Writs</a></li>
+          <li><a href="#">Banking, DRT &amp; DRAT</a></li>
+          <li><a href="#">SARFAESI Act</a></li>
+          <li><a href="#">Criminal Defense &amp; Bail</a></li>
+          <li><a href="#">Civil &amp; Property Law</a></li>
+          <li><a href="#">Corporate &amp; NCLT</a></li>
+          <li><a href="#">Development Authorities</a></li>
+          <li><a href="#">Defence Law &amp; AFT</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-heading">Jaipur Head Office</p>
+        <div class="footer-contact">
+          <span class="c-label">Telephone</span>
+          <a href="tel:01412984488">0141-2984488</a>
+          <span class="c-label">Email</span>
+          <a href="mailto:SulochanaGothwallawchambers@gmail.com">SulochanaGothwallawchambers@<wbr>gmail.com</a>
+          <span class="c-label">Address</span>
+          <p>Sulochana Tower, Plot No. 17,<br>Pandit Kevalram Gothwal Marg,<br>Vinayak Vihar, Ganpatpura,<br>Mansarovar, Jaipur, Rajasthan</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="folio-inner footer-base">
+      <span>&copy; 2026 Sulochana Gothwal Law Chambers LLP. All Rights Reserved.</span>
+      <span>Dossier Edition (Variation 3) &nbsp;·&nbsp; Informational Only Under BCI Rule 36</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODALS: RECORD VIEWER, 23-ITEM ARCHIVE, LIGHTBOX
+       ====================================================================== -->
+  <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <div class="modal-sheet info-sheet">
+      <button type="button" class="modal-x" data-close-modal="info-modal" aria-label="Close modal">&times;</button>
+      <div id="info-img-wrap" class="info-img-wrap" hidden>
+        <img id="info-img" src="" alt="">
+      </div>
+      <div class="info-content">
+        <p id="info-kicker" class="mono-kicker tape-text"></p>
+        <h3 id="info-title" class="display-modal-title"></h3>
+        <p id="info-body" class="info-body"></p>
+        <ul id="info-list" class="detail-ledger"></ul>
+        <p class="info-note">Factual preview record under Bar Council of India Rule 36. Full sub-page routes remain unlinked placeholders in this demo.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="archive-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="archive-title">
+    <div class="modal-sheet archive-sheet">
+      <div class="archive-head">
+        <div>
+          <p class="mono-kicker tape-text">COMPLETE VISUAL RECORD</p>
+          <h3 id="archive-title" class="display-modal-title">23-Item Chamber Archive</h3>
+        </div>
+        <button type="button" class="modal-x" data-close-modal="archive-modal" aria-label="Close archive">&times;</button>
+      </div>
+      <div class="archive-filters" id="archive-filters" role="tablist" aria-label="Filter archive">
+        <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All <span>23</span></button>
+        <button type="button" class="filter-btn" data-filter="chambers" role="tab" aria-selected="false">Chambers &amp; Courts <span>03</span></button>
+        <button type="button" class="filter-btn" data-filter="defence" role="tab" aria-selected="false">Defence &amp; CRPF <span>09</span></button>
+        <button type="button" class="filter-btn" data-filter="press" role="tab" aria-selected="false">Dignitaries &amp; Press <span>11</span></button>
+      </div>
+      <div id="archive-grid" class="archive-grid"></div>
+    </div>
+  </div>
+
+  <div id="lightbox-modal" class="modal-backdrop lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button type="button" class="modal-x lightbox-x" data-close-modal="lightbox-modal" aria-label="Close image viewer">&times;</button>
+    <div class="lightbox-frame">
+      <img id="lb-img" src="" alt="">
+      <div class="lightbox-cap">
+        <strong id="lb-title"></strong>
+        <span id="lb-cap"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
